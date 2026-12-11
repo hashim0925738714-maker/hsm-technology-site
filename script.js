@@ -6,3 +6,9 @@ document.getElementById('lang').onclick=()=>{
   document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.en);
   document.getElementById('lang').textContent=ar?'English':'العربية';
 };
+
+document.getElementById('order').onsubmit=e=>{
+ e.preventDefault();
+ const text=`طلب خدمة جديد%0Aالاسم: ${encodeURIComponent(name.value)}%0Aالخدمة: ${encodeURIComponent(service.value)}%0Aالتفاصيل: ${encodeURIComponent(details.value)}`;
+ location.href=`https://t.me/HSM_TECHNOLOGY?text=${text}`;
+};
