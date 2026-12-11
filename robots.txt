@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hashim0925738714-maker.github.io/hsm-technology-site/sitemap.xml
