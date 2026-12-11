@@ -1,14 +1,3 @@
-let ar=true;
-document.getElementById('lang').onclick=()=>{
-  ar=!ar;
-  document.documentElement.lang=ar?'ar':'en';
-  document.documentElement.dir=ar?'rtl':'ltr';
-  document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.en);
-  document.getElementById('lang').textContent=ar?'English':'العربية';
-};
-
-document.getElementById('order').onsubmit=e=>{
- e.preventDefault();
- const text=`طلب خدمة جديد%0Aالاسم: ${encodeURIComponent(name.value)}%0Aالخدمة: ${encodeURIComponent(service.value)}%0Aالتفاصيل: ${encodeURIComponent(details.value)}`;
- location.href=`https://t.me/HSM_TECHNOLOGY?text=${text}`;
-};
+const langButton=document.getElementById('lang');let isArabic=true;
+langButton.addEventListener('click',()=>{isArabic=!isArabic;document.documentElement.lang=isArabic?'ar':'en';document.documentElement.dir=isArabic?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>{const value=isArabic?el.dataset.ar:el.dataset.en;if(value!==undefined)el.innerHTML=value;});langButton.textContent=isArabic?'EN':'العربية';});
+document.getElementById('order').addEventListener('submit',event=>{event.preventDefault();const name=document.getElementById('name').value.trim();const service=document.getElementById('service').value;const details=document.getElementById('details').value.trim();const message=(isArabic?'طلب خدمة جديد من موقع HSM TECHNOLOGY':'New service request from HSM TECHNOLOGY')+'\n'+(isArabic?'الاسم: ':'Name: ')+name+'\n'+(isArabic?'الخدمة: ':'Service: ')+service+'\n'+(isArabic?'التفاصيل: ':'Details: ')+details;const url='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(message);window.open(url,'_blank','noopener');});
