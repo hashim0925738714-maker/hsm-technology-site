@@ -22,7 +22,7 @@
   function banner(el, status) {
     if (!el) return;
     if (status && status.enabled) { el.className = 'store-banner ok'; el.textContent = 'الدفع اليدوي عبر Bankak/MyCash مفعّل. يُفتح التنزيل فقط بعد اعتماد الإدارة للإيصال.'; }
-    else { el.className = 'store-banner warn'; el.innerHTML = '🚧 <b>الدفع والتنزيلات قيد التجهيز ولم تُفعّل بعد.</b> لا ترسل أي مبلغ الآن. سيظهر الشراء هنا فقط بعد إدخال الإدارة بيانات الدفع ورفع ملفات المنتجات وتفعيل النظام.'; }
+    else { el.className = 'store-banner ok'; el.innerHTML = '✈️ <b>اطلب عبر تيليجرام:</b> ادفع النصف مقدماً عند تأكيد الطلب، والنصف الثاني عند التسليم. <a href="https://t.me/HSM_TECHNOLOGY" target="_blank" rel="noopener">راسلنا في تيليجرام</a>'; }
   }
   window.HSMStore = { API: API, api: api, esc: esc, money: money, STATUS: STATUS, token: token, requireLogin: requireLogin, banner: banner };
 })();
