@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var BOT_USERNAME = 'HSMTechnologyLoginBot'; // Public username only, filled after the dedicated bot is created.
+  var BOT_USERNAME = 'HSMTechnologyLoginBot';
   var WORKER_URL = 'https://hsm-telegram-auth.stars-249bot.workers.dev';
   var TOKEN_KEY = 'hsm-telegram-session';
   var PROFILE_KEY = 'hsm-telegram-profile';
@@ -57,7 +57,7 @@
     return data.profile;
   }
 
-  window.onTelegramAuth = async function (user) {
+  async function completeTelegramAuth(user) {
     setStatus('جارٍ التحقق الآمن من حساب Telegram...');
     try {
       var response = await fetch(WORKER_URL + '/auth/telegram', {
@@ -74,11 +74,21 @@
     } catch (error) {
       setStatus('تعذر إتمام تسجيل الدخول. حاول مرة أخرى بعد لحظات.', true);
     }
-  };
+  }
 
   async function initLoginPage() {
     var root = document.getElementById('hsm-auth-root');
     if (!root || root.dataset.page !== 'login') return;
+    var params = new URLSearchParams(location.search);
+    if (params.get('hash') && params.get('id')) {
+      var user = {};
+      ['id', 'first_name', 'last_name', 'username', 'photo_url', 'auth_date', 'hash'].forEach(function (key) {
+        if (params.get(key)) user[key] = params.get(key);
+      });
+      history.replaceState(null, '', location.pathname);
+      await completeTelegramAuth(user);
+      return;
+    }
     try {
       var profile = await fetchMe();
       if (profile) { location.replace(base + 'account.html'); return; }
@@ -97,7 +107,7 @@
     script.setAttribute('data-radius', '12');
     script.setAttribute('data-userpic', 'true');
     script.setAttribute('data-lang', 'ar');
-    script.setAttribute('data-onauth', 'onTelegramAuth(user)');
+    script.setAttribute('data-auth-url', location.origin + base + 'login.html');
     mount.appendChild(script);
   }
 
