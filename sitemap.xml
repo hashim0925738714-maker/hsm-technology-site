@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hashim0925738714-maker.github.io/hsm-technology-site/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hashim0925738714-maker.github.io/hsm-technology-site/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hashim0925738714-maker.github.io/hsm-technology-site/"/>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <image:image><image:loc>https://hashim0925738714-maker.github.io/hsm-technology-site/hero.webp</image:loc><image:title>HSM TECHNOLOGY</image:title></image:image>
+    <image:image><image:loc>https://hashim0925738714-maker.github.io/hsm-technology-site/images/gallery-1.svg</image:loc><image:title>HSM TECHNOLOGY gallery</image:title></image:image>
   </url>
-  <url><loc>https://hashim0925738714-maker.github.io/hsm-technology-site/verify.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://hashim0925738714-maker.github.io/hsm-technology-site/bots.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hashim0925738714-maker.github.io/hsm-technology-site/bots.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hashim0925738714-maker.github.io/hsm-technology-site/login.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://hashim0925738714-maker.github.io/hsm-technology-site/account.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
