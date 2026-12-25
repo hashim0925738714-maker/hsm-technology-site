@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>طلباتي | HSM TECHNOLOGY</title><link rel="icon" href="icon.svg"><style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#0b1020;color:#eef2ff}main{max-width:860px;margin:0 auto;padding:24px 16px 60px}a{color:#f5c542}.card{background:#141b33;border:1px solid #26315c;border-radius:16px;padding:20px;margin:16px 0;line-height:1.9}button{background:#f5c542;color:#111;border:0;padding:11px 18px;border-radius:11px;font-weight:800;cursor:pointer;margin-top:10px}input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #33427a;background:#0b1020;color:#fff;margin-top:8px}.muted{color:#aab6d8}.store-banner{padding:16px;border-radius:14px;line-height:1.8}.warn{background:#3a2b00;border:1px solid #f5c542}.ok{background:#06351f;border:1px solid #2ecc71}.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#26315c}</style></head><body><main><p><a href="index.html">HSM TECHNOLOGY</a> · <a href="checkout.html">الشراء</a> · <a href="account.html">حسابي</a></p><h1>طلباتي وتنزيلاتي</h1><div id="banner" class="store-banner warn">جارٍ التحقق…</div><div id="list"><p class="muted">جارٍ تحميل طلباتك…</p></div></main><script src="store.js"></script><script>
+var S=window.HSMStore;
+async function load(){
+ if(!S.requireLogin('orders.html'))return;
+ try{S.banner(document.getElementById('banner'),await S.api('/store/status'));}catch(e){S.banner(document.getElementById('banner'),null);}
+ var box=document.getElementById('list');
+ try{var d=await S.api('/store/orders');
+  if(!d.orders.length){box.innerHTML='<div class="card">لا توجد طلبات بعد.</div>';return;}
+  box.innerHTML=d.orders.map(function(o){
+   var h='<div class="card"><b>'+S.esc(o.product_name)+'</b> — '+S.money(o.price_sdg)+'<br>رقم الطلب: <code>'+S.esc(o.id)+'</code> · '+(o.method==='bankak'?'Bankak':'MyCash')+'<br><span class="badge">'+S.esc(S.STATUS[o.status]||o.status)+'</span>';
+   if(o.review_note)h+='<br>ملاحظة الإدارة: '+S.esc(o.review_note);
+   if(o.payment_instructions)h+='<br>حوّل إلى: <b dir="ltr">'+S.esc(o.payment_instructions.number)+'</b> — '+S.esc(o.payment_instructions.name);
+   if(o.status==='awaiting_receipt'||o.status==='rejected')h+='<input placeholder="رقم العملية (اختياري)" maxlength="64" id="txn-'+o.id+'"><input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" id="file-'+o.id+'"><button data-upload="'+o.id+'">رفع الإيصال لمراجعة الإدارة</button>';
+   if(o.status==='approved')h+='<br><button data-download="'+o.id+'">⬇️ تنزيل الملف (رابط لمرة واحدة، ١٠ دقائق)</button>';
+   return h+'<p class="muted" id="msg-'+o.id+'"></p></div>';}).join('');
+  box.querySelectorAll('[data-upload]').forEach(function(b){b.onclick=async function(){var id=b.dataset.upload;var f=document.getElementById('file-'+id).files[0];var msg=document.getElementById('msg-'+id);if(!f){msg.textContent='اختر صورة الإيصال أولاً.';return;}b.disabled=true;var fd=new FormData();fd.append('receipt',f);fd.append('txn_ref',document.getElementById('txn-'+id).value.trim());try{await S.api('/store/orders/'+id+'/receipt',{method:'POST',body:fd});msg.textContent='✅ تم استلام الإيصال. بانتظار اعتماد الإدارة.';setTimeout(load,1200);}catch(e){msg.textContent=e.message;b.disabled=false;}};});
+  box.querySelectorAll('[data-download]').forEach(function(b){b.onclick=async function(){b.disabled=true;try{var d=await S.api('/store/orders/'+b.dataset.download+'/download-token',{method:'POST',body:{}});location.href=d.download_url;}catch(e){document.getElementById('msg-'+b.dataset.download).textContent=e.message;b.disabled=false;}};});
+ }catch(e){box.innerHTML='<div class="card">'+S.esc(e.message)+' <a href="login.html?next=orders.html">سجّل الدخول</a></div>';}
+}
+load();
+</script></body></html>
