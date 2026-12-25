@@ -7,7 +7,7 @@ async function load(){
  try{var d=await S.api('/store/orders');
   if(!d.orders.length){box.innerHTML='<div class="card">لا توجد طلبات بعد.</div>';return;}
   box.innerHTML=d.orders.map(function(o){
-   var h='<div class="card"><b>'+S.esc(o.product_name)+'</b> — '+S.money(o.price_sdg)+'<br>رقم الطلب: <code>'+S.esc(o.id)+'</code> · '+(o.method==='bankak'?'Bankak':'MyCash')+'<br><span class="badge">'+S.esc(S.STATUS[o.status]||o.status)+'</span>';
+   var h='<div class="card"><b>'+S.esc(o.product_name)+'</b> — '+S.money(o.price_sdg)+'<br>رقم الطلب: <code>'+S.esc(o.id)+'</code> · '+({bankak:'Bankak',mycash:'MyCash',ocash:'Ocash'}[o.method]||o.method)+'<br><span class="badge">'+S.esc(S.STATUS[o.status]||o.status)+'</span>';
    if(o.review_note)h+='<br>ملاحظة الإدارة: '+S.esc(o.review_note);
    if(o.payment_instructions)h+='<br>حوّل إلى: <b dir="ltr">'+S.esc(o.payment_instructions.number)+'</b> — '+S.esc(o.payment_instructions.name);
    if(o.status==='awaiting_receipt'||o.status==='rejected')h+='<input placeholder="رقم العملية (اختياري)" maxlength="64" id="txn-'+o.id+'"><input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" id="file-'+o.id+'"><button data-upload="'+o.id+'">رفع الإيصال لمراجعة الإدارة</button>';
