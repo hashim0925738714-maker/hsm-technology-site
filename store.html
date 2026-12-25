@@ -56,7 +56,7 @@
 <script>
 fetch('https://hsm-telegram-auth.stars-249bot.workers.dev/store/status')
 .then(function(r){return r.json()})
-.then(function(s){if(s&&s.payment_enabled){document.getElementById('payment-status').textContent='حالة الدفع تغيّرت في الخادم؛ راجع صفحة الشراء الرسمية قبل إرسال أي مبلغ.'}})
+.then(function(s){if(s&&(s.enabled||s.payment_enabled)){document.getElementById('payment-status').textContent='حالة الدفع تغيّرت في الخادم؛ راجع صفحة الشراء الرسمية قبل إرسال أي مبلغ.'}})
 .catch(function(){});
 </script>
 </body>
