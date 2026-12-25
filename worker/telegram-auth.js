@@ -1,4 +1,4 @@
-/* HSM TECHNOLOGY Worker: Telegram login + manual Bankak/MyCash store.
+/* HSM TECHNOLOGY Worker: Telegram login + manual Bankak/MyCash/Ocash store.
  * Free tier: Cloudflare Workers + KV. Receipts/product files live in Telegram
  * (file_id only in KV); no public download URLs. Payments stay DISABLED
  * until admin enters payment details, links admin chat, sets webhook and
@@ -58,7 +58,7 @@ async function readJson(request) {
   try { return await request.json(); } catch { return null; }
 }
 /* ---------- KV store helpers ---------- */
-const DEFAULT_SETTINGS = { payments_enabled: false, bankak_number: '', bankak_name: '', mycash_number: '', mycash_name: '', admin_id: null, admin_chat_id: null, webhook_set: false };
+const DEFAULT_SETTINGS = { payments_enabled: false, bankak_number: '', bankak_name: '', mycash_number: '', mycash_name: '', ocash_number: '', ocash_name: '', admin_id: null, admin_chat_id: null, webhook_set: false };
 async function getSettings(env) { if (!env.STORE_KV) return { ...DEFAULT_SETTINGS }; const s = await env.STORE_KV.get('settings', 'json'); return { ...DEFAULT_SETTINGS, ...(s || {}) }; }
 async function putSettings(env, s) { await env.STORE_KV.put('settings', JSON.stringify(s)); }
 async function kvList(env, prefix, limit = 100) {
@@ -185,7 +185,7 @@ async function createOrder(request, env) {
   if (!checks.enabled) return err(request, env, 503, 'payments_disabled', 'الدفع قيد التجهيز ولم يُفعّل بعد.');
   const body = await readJson(request); if (!body) return err(request, env, 400, 'bad_json', 'طلب غير صالح.');
   const slug = String(body.product_slug || '').toLowerCase(); const method = String(body.method || '');
-  if (!['bankak', 'mycash'].includes(method) || !methodConfigured(s, method)) return err(request, env, 400, 'method_unavailable', 'وسيلة الدفع هذه غير متاحة حالياً.');
+  if (!['bankak', 'mycash', 'ocash'].includes(method) || !methodConfigured(s, method)) return err(request, env, 400, 'method_unavailable', 'وسيلة الدفع هذه غير متاحة حالياً.');
   const p = await env.STORE_KV.get('product:' + slug, 'json');
   if (!p || !p.active || !p.file_id || !(p.price_sdg > 0)) return err(request, env, 404, 'product_unavailable', 'هذا المنتج غير متاح للشراء حالياً.');
   const day = new Date().toISOString().slice(0, 10); const rlKey = 'rl:' + user.id + ':' + day;
