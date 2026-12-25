@@ -60,6 +60,9 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register(base+'sw.js').
 var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=$('#hsm-install');if(b)b.classList.add('show')});
 var install=document.createElement('div');install.id='hsm-install';install.innerHTML='<span>📲 ثبّت موقع HSM TECHNOLOGY كتطبيق على جهازك</span><span><button id="hsm-install-btn">تثبيت</button> <button id="hsm-install-x" style="background:transparent;color:#fff">لاحقاً</button></span>';document.body.appendChild(install);
 $('#hsm-install-x').onclick=function(){install.classList.remove('show')};
+
+/* Telegram login: load the public auth UI on every page. */
+(function(){var s=document.createElement('script');s.src=location.pathname.replace(/[^/]*$/,'')+'auth.js';s.defer=true;document.head.appendChild(s);})();
 $('#hsm-install-btn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){install.classList.remove('show');deferred=null})}};
 /* Homepage premium sections */
 var isHome=/(index\.html$|\/$)/.test(location.pathname);
