@@ -1,93 +1,79 @@
-/* HSM TECHNOLOGY - free self-hosted AI chat agent. No API key, no paid service, no data leaves the browser. */
+/* HSM TECHNOLOGY - free self-hosted AI chat agent v2: rich Arabic/Sudanese rules. No API key, no paid service, no data leaves the browser. */
 (function () {
   'use strict';
   if (window.__hsmChatLoaded) return;
   window.__hsmChatLoaded = true;
   var WHATSAPP = 'https://wa.me/249923686136?text=' + encodeURIComponent('مرحباً HSM TECHNOLOGY، أرغب في الاستفسار عن خدماتكم.');
+  var TELEGRAM = 'https://t.me/HSM_TECHNOLOGY';
   var launcher = document.createElement('button');
-  launcher.type = 'button';
-  launcher.className = 'hsm-chat-launcher';
-  launcher.setAttribute('aria-label', 'فتح مساعد HSM الذكي');
-  launcher.setAttribute('aria-expanded', 'false');
-  launcher.innerHTML = '<img src="favicon.svg" alt="" width="26" height="26"> مساعد HSM الذكي';
+  launcher.type = 'button'; launcher.className = 'hsm-chat-launcher';
+  launcher.setAttribute('aria-label', 'فتح مساعد HSM الذكي'); launcher.setAttribute('aria-expanded', 'false');
+  launcher.innerHTML = '<img src="icon.svg" alt="" width="26" height="26"> مساعد HSM الذكي';
   var panel = document.createElement('section');
-  panel.className = 'hsm-chat-panel';
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'محادثة مساعد HSM الذكي');
-  panel.innerHTML =
-    '<div class="hsm-chat-head"><img src="favicon.svg" alt="HSM TECHNOLOGY"><div><strong>مساعد HSM الذكي</strong><small>متاح الآن • رد فوري مجاني</small></div>' +
+  panel.className = 'hsm-chat-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'محادثة مساعد HSM الذكي');
+  panel.innerHTML = '<div class="hsm-chat-head"><img src="icon.svg" alt="HSM TECHNOLOGY"><div><strong>مساعد HSM الذكي</strong><small>متاح الآن • رد فوري مجاني</small></div>' +
     '<button type="button" class="hsm-chat-close" aria-label="إغلاق المحادثة">×</button></div>' +
-    '<div class="hsm-chat-log" aria-live="polite"></div>' +
-    '<div class="hsm-quick"></div>' +
-    '<form class="hsm-chat-form"><input type="text" autocomplete="off" maxlength="500" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك"><button type="submit">إرسال</button></form>';
-  document.body.appendChild(launcher);
-  document.body.appendChild(panel);
-  var log = panel.querySelector('.hsm-chat-log');
-  var quick = panel.querySelector('.hsm-quick');
-  var form = panel.querySelector('.hsm-chat-form');
-  var input = form.querySelector('input');
-  var greeted = false;
-  function add(text, who, html) {
-    var el = document.createElement('div');
-    el.className = 'hsm-msg ' + who;
-    if (html) el.innerHTML = text; else el.textContent = text;
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-    return el;
-  }
+    '<div class="hsm-chat-log" aria-live="polite"></div><div class="hsm-quick"></div>' +
+    '<form class="hsm-chat-form"><input type="text" autocomplete="off" maxlength="500" placeholder="اسألني بالعربي أو السوداني..." aria-label="اكتب سؤالك"><button type="submit">إرسال</button></form>';
+  document.body.appendChild(launcher); document.body.appendChild(panel);
+  var log = panel.querySelector('.hsm-chat-log'), quick = panel.querySelector('.hsm-quick');
+  var form = panel.querySelector('.hsm-chat-form'), input = form.querySelector('input');
+  var greeted = false, lastTopic = '';
+  function add(text, who) { var el = document.createElement('div'); el.className = 'hsm-msg ' + who; if (who === 'bot') el.innerHTML = text; else el.textContent = text; log.appendChild(el); log.scrollTop = log.scrollHeight; return el; }
+  var SYN = {'شنو':'ما','شن':'ما','داير':'اريد','دايره':'اريد','عايز':'اريد','عاوز':'اريد','عايزه':'اريد','منو':'من','مين':'من','وين':'اين','هسي':'الان','اسي':'الان','كيفن':'كيف','كيفاش':'كيف','زول':'شخص','كويس':'جيد','تمام':'جيد','برضو':'ايضا','كمان':'ايضا','عشان':'لاجل','علشان':'لاجل','ليه':'لماذا','ليش':'لماذا','متين':'متى','امتى':'متى','قدر':'كم','بكم':'كم سعر','بي كم':'كم سعر','سعرو':'سعره','سعرها':'سعره','حقك':'لك','حقكم':'لكم','بتاع':'الخاص','بتاعكم':'الخاص بكم','اهلين':'اهلا','مرحبتين':'مرحبا','ياهلا':'اهلا','سلامات':'سلام','عليكم':'','السلام':'سلام','وريني':'اعرض','كلمني':'حدثني','قول':'قل','عرفني':'عرف','نفسك':'نفسك','انت':'انت','انتي':'انت','إنت':'انت'};
   function normalize(s) {
-    return String(s).toLowerCase().replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ً-ٰٟ]/g, '');
+    var t = String(s).toLowerCase().replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/[ً-ٰٟ]/g, '').replace(/[؟?!.,،؛:;()\[\]{}<>"'`~@#$%^&*_+=|\\/\-]/g, ' ').replace(/(.)\1{2,}/g, '$1').replace(/\s+/g, ' ').trim();
+    return t.split(' ').map(function (w) { return SYN[w] !== undefined ? SYN[w] : w; }).join(' ').replace(/\s+/g, ' ').trim();
   }
-  function has(t, words) { return words.some(function (w) { return t.indexOf(normalize(w)) !== -1; }); }
+  var WA = '<a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a>';
+  var TG = '<a target="_blank" rel="noopener" href="' + TELEGRAM + '">تيليغرام</a>';
+  var INTENTS = [
+    ['identity', ['انت من','من انت','عرف نفسك','عرف بنفسك','ما اسمك','اسمك ما','انت شخص','انت انسان','انت روبوت','انت بوت','انت ذكاء','who are you','your name'], 'أنا مساعد HSM الذكي 🤖 وكيل محادثة مجاني يعمل داخل موقع HSM TECHNOLOGY، ولست إنساناً. أجاوبك بالعربي وباللهجة السودانية عن خدماتنا وأسعارنا وبوتات تيليغرام وطريقة الطلب، وأوصّلك بالفريق عبر ' + WA + ' أو ' + TG + ' متى ما احتجت شخصاً حقيقياً.'],
+    ['founder', ['هاشم','من هاشم','هاشم من','صاحب الموقع','صاحب الشركه','المؤسس','من المؤسس','مدير الشركه','hashim','هاشم صالح'], 'هاشم صالح محمد أحمد هو مؤسس HSM TECHNOLOGY، شركة تقنية سودانية تقدّم تطوير المواقع والتطبيقات وبوتات تيليغرام وحلول الذكاء الاصطناعي والأتمتة. تقدر تشوف صوره في <a href="index.html#gallery">معرض صور هاشم</a>، وتتواصل معه عبر ' + WA + '.'],
+    ['about', ['من انتم','عن الشركه','ما الشركه','hsm','اتش اس ام','نبذه','معلومات عنكم','قصتكم'], 'HSM TECHNOLOGY شركة تقنية من السودان 🇸🇩 شعارها: نصنع المستقبل الرقمي. نقدّم مواقع ومتاجر إلكترونية، تطبيقات جوال، بوتات تيليغرام، ذكاء اصطناعي وأتمتة، حوسبة سحابية وأمن سيبراني، بخدمة بالعربية ودعم مستمر.'],
+    ['greeting', ['سلام','مرحبا','اهلا','هلا','صباح الخير','مساء الخير','hello','hi','hey'], 'أهلاً وسهلاً بيك في HSM TECHNOLOGY 👋 أنا مساعدك الذكي. داير تعرف شنو؟ الخدمات، الأسعار، بوت تيليغرام، ولا طريقة الطلب؟'],
+    ['howareyou', ['كيف حالك','كيفك','اخبارك','عامل ايه','كيف الامور'], 'الحمد لله تمام وجاهز أساعدك 😊 إنت كيفك؟ قول لي داير شنو: موقع، تطبيق، بوت، ولا استشارة؟'],
+    ['services', ['خدمات','خدمه','ما تقدمون','تقدمون ما','بتعملوا ما','شغلكم','اعمالكم','services','ما عندكم'], 'خدماتنا:\n• مواقع ومتاجر إلكترونية\n• تطبيقات جوال أندرويد وآيفون\n• بوتات تيليغرام للأعمال\n• ذكاء اصطناعي وأتمتة ومساعدات محادثة\n• حوسبة سحابية وأمن سيبراني\n• تحسين محركات البحث SEO\nشنو الخدمة الدايرها؟'],
+    ['bot', ['بوت','تيليغرام','تليجرام','telegram','bot','روبوت محادثه'], 'نطوّر بوتات تيليغرام مخصصة: متاجر وطلبات، حجز مواعيد، خدمة عملاء، إشعارات، دفع، وربط بقواعد بيانات ولوحة تحكم. باقة الانطلاق تبدأ من 30,000 ج.س حسب المزايا. شوف <a href="bots.html">كتالوج البوتات</a> أو قول لي فكرة البوت وأقترح ليك المزايا.'],
+    ['website', ['موقع','ويب','website','صفحه هبوط','landing','مدونه'], 'نصمم مواقع سريعة ومتجاوبة مع الجوال، بتصميم عربي احترافي وتحسين SEO وربط واتساب ونماذج تواصل. موقعك دايره تعريفي، شركة، ولا صفحة هبوط لمنتج؟'],
+    ['store', ['متجر','تجاره الكترونيه','بيع اونلاين','ecommerce','shop','منتجات','سله'], 'نبني متاجر إلكترونية كاملة: منتجات وسلة وطلبات ودفع وتوصيل ولوحة تحكم وتقارير، مع ربط واتساب وتيليغرام. عندك منتجات جاهزة ولا لسه بتبدأ؟'],
+    ['app', ['تطبيق','جوال','موبايل','اندرويد','ايفون','ios','android','app'], 'نطوّر تطبيقات جوال وحلولاً سحابية قابلة للتوسع، من الفكرة والتصميم حتى النشر والدعم. فكرتك شنو، ودايرها أندرويد ولا آيفون ولا الاتنين؟'],
+    ['ai', ['ذكاء اصطناعي','ai','شات بوت','مساعد ذكي','اتمته','automation','تحليل بيانات'], 'نوفر حلول ذكاء اصطناعي وأتمتة: مساعد محادثة لموقعك زيي كده، أتمتة خدمة العملاء والطلبات، وتصنيف وتحليل بيانات. في أدوات مجانية ممكن نبدأ بيها بدون تكلفة شهرية.'],
+    ['price', ['سعر','اسعار','تكلفه','كم','price','cost','باقات','عرض سعر','خصم','تخفيض'], 'الأسعار حسب نوع المشروع ومزاياه: بوتات تيليغرام تبدأ باقة الانطلاق فيها من 30,000 ج.س، وباقي المشاريع بسعر مخصص بعد فهم المطلوب عشان ما تدفع في مزايا ما محتاجها. قول لي نوع مشروعك وأهم مزاياه، أو اطلب عرض سعر دقيق عبر ' + WA + '.'],
+    ['duration', ['مده','كم يوم','متى يخلص','وقت التنفيذ','تسليم','deadline','مستعجل','سرعه'], 'مدة التنفيذ تعتمد على حجم المشروع: المشاريع الصغيرة أيام، والمتوسطة أسابيع، ونحدد ليك موعد تسليم واضح في عرض السعر قبل البدء، مع تحديثات مرحلية. مشروعك شنو وحجمه قدر شنو؟'],
+    ['order', ['اطلب','طلب','ابدا','ابدأ','مشروع جديد','تنفيذ','اشتغل معاكم','تعاقد'], 'خطوات الطلب ساهلة:\n١) صف فكرتك والمزايا الأساسية هنا أو في ' + WA + '\n٢) نرسل ليك عرض سعر ومدة\n٣) بعد الاعتماد نبدأ التنفيذ بتحديثات مرحلية\n٤) التسليم والتدريب والدعم\nابدأ بوصف مشروعك في سطرين.'],
+    ['contact', ['تواصل','اتصال','واتساب','رقم','هاتف','تلفون','ايميل','بريد','contact','whatsapp','كلمكم','اكلمكم'], 'تقدر تتواصل معانا مباشرة:\n• ' + WA + ': +249 923 686 136\n• ' + TG + ': HSM_TECHNOLOGY\nاكتب نوع مشروعك وبيرد عليك الفريق.'],
+    ['location', ['اين','مكانكم','العنوان','السودان','الخرطوم','location','بلدكم'], 'نحن من السودان 🇸🇩 ونشتغل عن بُعد مع عملاء داخل السودان وخارجه، والتواصل والاجتماعات أونلاين عبر واتساب وتيليغرام.'],
+    ['payment', ['دفع','تحويل','بنكك','bankak','payment','اقساط','عربون'], 'طرق الدفع والعربون والأقساط تُؤكَّد مع الفريق عند اعتماد عرض السعر، عشان تصلك بيانات صحيحة وآمنة. كلّمنا في ' + WA + ' لتأكيد الطريقة المناسبة ليك.'],
+    ['support', ['دعم','مشكله','عطل','صيانه','support','خربان','ما شغال','اصلاح'], 'للدعم الفني: صف المشكلة ومتين ظهرت، وأرسل لقطة شاشة لو أمكن عبر ' + WA + ' وبيتم فحصها بسرعة. ولو مشروعك من عندنا، الصيانة والدعم جزء من خدمتنا بعد التسليم.'],
+    ['hosting', ['استضافه','دومين','نطاق','hosting','domain','سيرفر','خادم'], 'نساعدك في اختيار وربط الدومين والاستضافة المناسبة، وفي خيارات مجانية ممتازة للمواقع التعريفية زي GitHub Pages، وخيارات مدفوعة للمتاجر والأنظمة الكبيرة حسب الحاجة.'],
+    ['seo', ['seo','محركات البحث','قوقل','جوجل','ظهور','تسويق','اعلان'], 'نحسّن ظهور موقعك في قوقل: عناوين ووصف وكلمات مفتاحية وسرعة وبيانات منظمة وخريطة موقع، عشان عملاءك يلقوك بسهولة.'],
+    ['security', ['امن','حمايه','اختراق','security','ثغرات','نسخ احتياطي'], 'نهتم بالأمن السيبراني: حماية الحسابات والمواقع، نسخ احتياطي، تحديثات، وصلاحيات آمنة، عشان بياناتك وبيانات عملاءك في أمان.'],
+    ['portfolio', ['اعمال سابقه','مشاريع','امثله','نماذج','portfolio','شغل سابق','معرض'], 'شوف <a href="index.html#work">مشاريعنا</a> و<a href="bots.html">كتالوج البوتات</a> و<a href="index.html#gallery">معرض صور هاشم</a> في الموقع، ولو داير مثال قريب من فكرتك قول لي نوعها.'],
+    ['systems', ['نظام','مدرسه','مستشفى','عياده','حجز','مخزون','محاسبه','اداره','erp','crm'], 'نطوّر أنظمة إدارة مخصصة: حجز مواعيد، مخزون ومبيعات، مدارس وعيادات، ولوحات تحكم وتقارير، وتربطها ببوت تيليغرام أو واتساب لو حبيت. نظامك دايره لشنو بالضبط؟'],
+    ['training', ['تدريب','تعليم','كورس','دوره','اشرح','اتعلم'], 'بعد تسليم مشروعك بندربك على استخدامه وإدارته، وبنشرح ليك الخطوات بلغة بسيطة. ولو داير تتعلم البرمجة أو البوتات، كلّم الفريق في ' + WA + ' عن الخيارات المتاحة.'],
+    ['free', ['مجاني','مجانا','بدون مقابل','free','تجربه'], 'في حاجات ممكن تبدأ مجاناً: استضافة مواقع تعريفية، مساعد محادثة داخل موقعك زيي، وأدوات أتمتة مفتوحة. قول لي مشروعك وأوريك شنو المجاني وشنو المحتاج ميزانية.'],
+    ['human', ['موظف','انسان','بشري','شخص حقيقي','human','هاشم نفسه','اكلم هاشم'], 'أكيد، تقدر تكلم الفريق وهاشم مباشرة عبر ' + WA + ' أو ' + TG + '. اكتب طلبك وبيردوا عليك.'],
+    ['hours', ['ساعات العمل','متى تردون','دوام','مواعيد العمل','متاحين'], 'أنا متاح ليك هنا ٢٤ ساعة 😊 والفريق بيرد على واتساب وتيليغرام في أقرب وقت ممكن خلال اليوم.'],
+    ['thanks', ['شكرا','مشكور','ممنون','بارك الله','تسلم','thanks'], 'العفو، تسلم كتير 🌟 لو احتجت أي حاجة تانية أنا موجود، ولو جاهز تبدأ مشروعك كلّمنا في ' + WA + '.'],
+    ['bye', ['مع السلامه','وداعا','الى اللقاء','bye','تصبح على خير'], 'مع السلامة 👋 نورتنا، وبابنا مفتوح ليك في أي وقت.'],
+    ['help', ['مساعده','ساعدني','ما فاهم','help','الخيارات','القائمه','menu'], 'أقدر أساعدك في:\n• من نحن ومن هو هاشم\n• الخدمات والأسعار والمدة\n• المواقع والمتاجر والتطبيقات\n• بوتات تيليغرام والذكاء الاصطناعي\n• طريقة الطلب والدفع والدعم\nاكتب سؤالك بأي صياغة، بالفصحى أو السوداني.']
+  ];
   function reply(q) {
-    var t = normalize(q);
-    if (has(t, ['سلام', 'مرحبا', 'اهلا', 'هلا', 'صباح', 'مساء', 'hello', 'hi']))
-      return 'أهلاً بك في HSM TECHNOLOGY 👋 كيف أقدر أساعدك؟ اسألني عن الخدمات، الأسعار، بوتات تيليغرام، أو طريقة الطلب.';
-    if (has(t, ['بوت', 'تيليغرام', 'تليجرام', 'telegram', 'bot']))
-      return 'نطوّر بوتات تيليغرام مخصصة للأعمال: متاجر، حجز، خدمة عملاء، إشعارات، وربط بقواعد بيانات ولوحات تحكم. شاهد أمثلة من صفحة <a href="bots.html">بوتاتنا</a>، أو أخبرني بفكرة البوت وسأقترح عليك المزايا المناسبة.';
-    if (has(t, ['سعر', 'اسعار', 'تكلفه', 'كم', 'price', 'cost']))
-      return 'السعر يعتمد على نوع المشروع ومزاياه ومدة التنفيذ، لذلك لا نعطي رقماً ثابتاً قبل فهم المطلوب. اكتب لي نوع المشروع (موقع / تطبيق / بوت / متجر) وأهم المزايا، أو اطلب عرض سعر دقيق عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a>.';
-    if (has(t, ['موقع', 'ويب', 'website', 'متجر', 'تجاره', 'ecommerce']))
-      return 'نصمم ونطوّر مواقع ومتاجر إلكترونية سريعة ومتجاوبة مع الجوال، مع تحسين محركات البحث وربط واتساب ووسائل الدفع المناسبة. ما نوع موقعك: تعريفي، متجر، أم منصة خدمات؟';
-    if (has(t, ['تطبيق', 'جوال', 'موبايل', 'اندرويد', 'ايفون', 'app']))
-      return 'نطوّر تطبيقات جوال وحلولاً سحابية قابلة للتوسع. أخبرني بفكرة التطبيق والمنصة المطلوبة (أندرويد / آيفون / كلاهما) وسأرشدك للخطوة التالية.';
-    if (has(t, ['ذكاء', 'ai', 'شات', 'مساعد', 'chat']))
-      return 'نوفر حلول ذكاء اصطناعي وأتمتة: مساعدات محادثة للمواقع، أتمتة خدمة العملاء، وتحليل بيانات. هذه الأداة نفسها مثال مجاني يعمل داخل موقعك دون خدمة مدفوعة.';
-    if (has(t, ['طلب', 'اطلب', 'ابدأ', 'مشروع', 'تنفيذ', 'مده', 'وقت']))
-      return 'لبدء مشروعك: ١) صف الفكرة والمزايا الأساسية، ٢) نرسل لك عرضاً بالسعر والمدة، ٣) نبدأ التنفيذ مع تحديثات مرحلية. أرسل تفاصيلك الآن عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب HSM TECHNOLOGY</a>.';
-    if (has(t, ['تواصل', 'اتصال', 'واتساب', 'رقم', 'هاتف', 'ايميل', 'بريد', 'contact', 'whatsapp']))
-      return 'يمكنك التواصل مباشرة عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب: +249 923 686 136</a>. اكتب نوع مشروعك وسيرد عليك الفريق.';
-    if (has(t, ['دفع', 'تحويل', 'payment']))
-      return 'طرق الدفع وتفاصيلها تُؤكَّد مع الفريق عند اعتماد عرض السعر، حتى تصلك بيانات صحيحة وآمنة. تواصل عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a> لتأكيد الطريقة المناسبة لك.';
-    if (has(t, ['دعم', 'مشكله', 'عطل', 'صيانه', 'support']))
-      return 'للدعم الفني، صف المشكلة ومتى ظهرت، وأرسل لقطة شاشة إن أمكن عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a> حتى يتم فحصها بسرعة.';
-    if (has(t, ['خدمات', 'خدمه', 'تقدمون', 'ماذا', 'services']))
-      return 'خدمات HSM TECHNOLOGY تشمل:\n• تطوير المواقع والمتاجر الإلكترونية\n• تطبيقات الجوال\n• بوتات تيليغرام\n• حلول الذكاء الاصطناعي والأتمتة\n• الحوسبة السحابية والأمن السيبراني\nما الخدمة التي تهمك؟';
-    if (has(t, ['شكرا', 'مشكور', 'تمام', 'ممتاز']))
-      return 'العفو، سعيد بمساعدتك 🌟 إذا احتجت عرض سعر أو استشارة، راسلنا عبر واتساب في أي وقت.';
-    if (has(t, ['موظف', 'انسان', 'بشري', 'human']))
-      return 'بالتأكيد، يمكنك التحدث مع الفريق مباشرة عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a>.';
-    return 'فهمت سؤالك. أقدر أساعدك في: الخدمات، الأسعار، المواقع والمتاجر، التطبيقات، بوتات تيليغرام، والذكاء الاصطناعي. جرّب كتابة كلمة مثل «الأسعار» أو «بوت تيليغرام»، أو تواصل مع الفريق عبر <a target="_blank" rel="noopener" href="' + WHATSAPP + '">واتساب</a>.';
+    var t = normalize(q), best = null, bestScore = 0;
+    INTENTS.forEach(function (intent) {
+      var score = 0;
+      intent[1].forEach(function (phrase) { var p = normalize(phrase); if (p && t.indexOf(p) !== -1) score += p.length + (p.indexOf(' ') !== -1 ? 6 : 0); });
+      if (score > bestScore) { bestScore = score; best = intent; }
+    });
+    if (best && bestScore >= 3) { lastTopic = best[0]; return best[2]; }
+    if (lastTopic && (t.indexOf('كم') !== -1 || t.indexOf('سعر') !== -1)) return 'بالنسبة لآخر موضوع اتكلمنا عنه، السعر الدقيق بيتحدد حسب المزايا. أرسل تفاصيلك عبر ' + WA + ' وبيصلك عرض واضح بدون التزام.';
+    return 'فهمت عليك، لكن سؤالك محتاج تفاصيل أكتر عشان أجاوبك صح. جرّب تسألني: «إنت منو؟» أو «شنو خدماتكم؟» أو «بكم البوت؟» أو «داير موقع لشركتي». ولو داير شخص حقيقي، كلّم الفريق عبر ' + WA + '.';
   }
-  function ask(q) {
-    if (!q.trim()) return;
-    add(q, 'user');
-    var typing = add('جارٍ الكتابة…', 'bot');
-    typing.classList.add('hsm-typing');
-    setTimeout(function () { typing.innerHTML = reply(q); typing.classList.remove('hsm-typing'); log.scrollTop = log.scrollHeight; }, 450);
-  }
-  ['ما هي خدماتكم؟', 'كم الأسعار؟', 'أريد بوت تيليغرام', 'كيف أطلب مشروعاً؟', 'تواصل واتساب'].forEach(function (label) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = label;
-    b.addEventListener('click', function () { ask(label); });
-    quick.appendChild(b);
-  });
-  function toggle(open) {
-    panel.classList.toggle('open', open);
-    launcher.setAttribute('aria-expanded', String(open));
-    if (open && !greeted) { greeted = true; add('مرحباً بك في HSM TECHNOLOGY 👋 أنا مساعدك الذكي المجاني. اسألني عن خدماتنا أو اختر أحد الأسئلة السريعة بالأسفل.', 'bot'); }
-    if (open) input.focus();
-  }
+  function ask(q) { if (!q.trim()) return; add(q, 'user'); var typing = add('جارٍ الكتابة…', 'bot'); typing.classList.add('hsm-typing'); setTimeout(function () { typing.innerHTML = reply(q); typing.classList.remove('hsm-typing'); log.scrollTop = log.scrollHeight; }, 450); }
+  ['إنت منو؟', 'شنو خدماتكم؟', 'بكم البوت؟', 'من هو هاشم؟', 'داير أطلب مشروع', 'تواصل واتساب'].forEach(function (label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', function () { ask(label); }); quick.appendChild(b); });
+  function toggle(open) { panel.classList.toggle('open', open); launcher.setAttribute('aria-expanded', String(open)); if (open && !greeted) { greeted = true; add('مرحباً بيك في HSM TECHNOLOGY 👋 أنا مساعدك الذكي المجاني، بفهم العربي والسوداني. اسألني «إنت منو؟» أو اختر سؤالاً سريعاً تحت.', 'bot'); } if (open) input.focus(); }
   launcher.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
   panel.querySelector('.hsm-chat-close').addEventListener('click', function () { toggle(false); launcher.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
