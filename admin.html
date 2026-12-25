@@ -6,13 +6,13 @@
 </div></main><script src="store.js"></script><script>
 var S=window.HSMStore;
 function msg(id,t){document.getElementById(id).textContent=t}
-var CHECKS={kv_bound:'تخزين KV مربوط',admin_bound:'حساب الإدارة مربوط',admin_chat_linked:'محادثة الإدارة مربوطة بالبوت (Start)',bankak_configured:'بيانات Bankak مدخلة',mycash_configured:'بيانات MyCash مدخلة',webhook_set:'Webhook مضبوط',ready_to_enable:'جاهز للتفعيل',enabled:'الدفع مفعّل الآن'};
+var CHECKS={kv_bound:'تخزين KV مربوط',admin_bound:'حساب الإدارة مربوط',admin_chat_linked:'محادثة الإدارة مربوطة بالبوت (Start)',bankak_configured:'بيانات Bankak مدخلة',mycash_configured:'بيانات MyCash مدخلة',ocash_configured:'بيانات Ocash مدخلة',webhook_set:'Webhook مضبوط',ready_to_enable:'جاهز للتفعيل',enabled:'الدفع مفعّل الآن'};
 async function loadMe(){
  if(!S.requireLogin('admin.html'))return;
  try{var d=await S.api('/admin/me');
   document.getElementById('gate').innerHTML='✅ مرحباً @'+S.esc(d.admin.username||'')+' — صلاحية إدارة مؤكدة.';
   document.getElementById('panel').hidden=false;
-  ['bankak_number','bankak_name','mycash_number','mycash_name'].forEach(function(k){document.getElementById(k).value=d.settings[k]||''});
+  ['bankak_number','bankak_name','mycash_number','mycash_name','ocash_number','ocash_name'].forEach(function(k){document.getElementById(k).value=d.settings[k]||''});
   document.getElementById('checks').innerHTML=Object.keys(CHECKS).map(function(k){return '<li>'+(d.checks[k]?'✅':'⬜')+' '+CHECKS[k]+'</li>'}).join('')+'<li>📦 منتجات جاهزة بملف: '+d.checks.products_ready+'</li>';
   document.getElementById('enable').disabled=!d.checks.ready_to_enable||d.checks.enabled;
   await loadProducts();await loadOrders();
@@ -28,7 +28,7 @@ async function loadProducts(){
 async function loadOrders(){
  var d=await S.api('/admin/orders');var box=document.getElementById('orders');
  if(!d.orders.length){box.innerHTML='<p class="muted">لا توجد طلبات بعد.</p>';return;}
- box.innerHTML=d.orders.map(function(o){var h='<div class="card"><b>'+S.esc(o.product_name)+'</b> — '+S.money(o.price_sdg)+' · '+(o.method==='bankak'?'Bankak':'MyCash')+'<br>الطلب: <code>'+S.esc(o.id)+'</code> · العميل: '+S.esc(o.username?'@'+o.username:String(o.user_id))+'<br><span class="badge">'+S.esc(S.STATUS[o.status]||o.status)+'</span>';
+ box.innerHTML=d.orders.map(function(o){var h='<div class="card"><b>'+S.esc(o.product_name)+'</b> — '+S.money(o.price_sdg)+' · '+({bankak:'Bankak',mycash:'MyCash',ocash:'Ocash'}[o.method]||o.method)+'<br>الطلب: <code>'+S.esc(o.id)+'</code> · العميل: '+S.esc(o.username?'@'+o.username:String(o.user_id))+'<br><span class="badge">'+S.esc(S.STATUS[o.status]||o.status)+'</span>';
  if(o.txn_ref)h+='<br>رقم العملية: <code>'+S.esc(o.txn_ref)+'</code>'+(o.duplicate_txn?' ⚠️ <b>مكرر!</b>':'');
  if(o.has_receipt)h+='<br><button class="ghost" data-receipt="'+o.id+'">عرض الإيصال</button><div id="rc-'+o.id+'"></div>';
  if(o.status==='pending_review')h+='<input placeholder="ملاحظة (اختيارية، تصل للعميل عند الرفض)" id="note-'+o.id+'"><button data-approve="'+o.id+'">✅ اعتماد بعد التحقق من وصول المبلغ</button><button class="danger" data-reject="'+o.id+'">❌ رفض</button>';
@@ -39,7 +39,7 @@ async function loadOrders(){
 document.getElementById('setupWebhook').onclick=async function(){try{var d=await S.api('/admin/setup-webhook',{method:'POST',body:{}});msg('msg1','✅ '+d.message);loadMe();}catch(e){msg('msg1','⛔ '+e.message)}};
 document.getElementById('enable').onclick=async function(){if(!confirm('تفعيل الدفع للعملاء الآن؟'))return;try{await S.api('/admin/enable',{method:'POST',body:{}});msg('msg1','✅ تم تفعيل الدفع.');loadMe();}catch(e){msg('msg1','⛔ '+e.message)}};
 document.getElementById('disable').onclick=async function(){try{await S.api('/admin/disable',{method:'POST',body:{}});msg('msg1','⏸️ تم إيقاف الدفع.');loadMe();}catch(e){msg('msg1','⛔ '+e.message)}};
-document.getElementById('saveSettings').onclick=async function(){var body={};['bankak_number','bankak_name','mycash_number','mycash_name'].forEach(function(k){body[k]=document.getElementById(k).value.trim()});try{await S.api('/admin/settings',{method:'PUT',body:body});msg('msg2','✅ تم الحفظ.');loadMe();}catch(e){msg('msg2','⛔ '+e.message)}};
+document.getElementById('saveSettings').onclick=async function(){var body={};['bankak_number','bankak_name','mycash_number','mycash_name','ocash_number','ocash_name'].forEach(function(k){body[k]=document.getElementById(k).value.trim()});try{await S.api('/admin/settings',{method:'PUT',body:body});msg('msg2','✅ تم الحفظ.');loadMe();}catch(e){msg('msg2','⛔ '+e.message)}};
 document.getElementById('addProduct').onclick=async function(){try{await S.api('/admin/products',{method:'POST',body:{slug:document.getElementById('p_slug').value.trim(),name:document.getElementById('p_name').value.trim(),price_sdg:Number(document.getElementById('p_price').value),description:document.getElementById('p_desc').value.trim()}});msg('msg3','✅ أُضيف المنتج. ارفع ملفه ثم فعّله.');loadMe();}catch(e){msg('msg3','⛔ '+e.message)}};
 document.getElementById('refreshOrders').onclick=loadOrders;
 loadMe();
