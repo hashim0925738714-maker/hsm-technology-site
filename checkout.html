@@ -6,7 +6,7 @@ async function init(){
  S.banner(document.getElementById('banner'),status);
  var sel=document.getElementById('product');sel.innerHTML='';
  var list=(status.products||[]).filter(function(p){return p.purchasable});
- if(!list.length){sel.innerHTML='<option value="">لا توجد منتجات متاحة للشراء حالياً</option>';}
+ if(!list.length){sel.innerHTML='<option value="">اطلب عبر تيليجرام: النصف مقدماً والنصف الثاني عند التسليم</option>';}
  list.forEach(function(p){var o=document.createElement('option');o.value=p.slug;o.textContent=p.name+' — '+S.money(p.price_sdg);sel.appendChild(o);});
  var m=document.getElementById('method');
  m.options[0].disabled=!status.bankak_available;m.options[1].disabled=!status.mycash_available;m.options[2].disabled=!status.ocash_available;
