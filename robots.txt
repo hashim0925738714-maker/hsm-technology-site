@@ -1,4 +1,32 @@
+# HSM TECHNOLOGY - robots.txt for Google, Bing, Yandex, DuckDuckGo and all search engines
 User-agent: *
+Allow: /
+Disallow: /hsm-technology-site/verify.html
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://hashim0925738714-maker.github.io/hsm-technology-site/sitemap.xml
