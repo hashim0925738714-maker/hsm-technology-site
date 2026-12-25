@@ -22,4 +22,4 @@
 .hsm-chat-form input:focus{border-color:#38bdf8}
 .hsm-chat-form button{border:0;border-radius:999px;background:#2563eb;color:#fff;padding:0 18px;font:700 14.5px inherit;cursor:pointer}
 .hsm-typing{opacity:.75}
-@media(max-width:560px){.hsm-chat-launcher{left:14px;bottom:92px;padding:11px 14px}.hsm-chat-panel{left:14px;bottom:158px}}
+.hsm-chat-launcher,.hsm-chat-panel button{width:auto!important;max-width:none!important}.hsm-chat-close{width:34px!important}@media(max-width:560px){.hsm-chat-launcher{left:14px;bottom:92px;padding:11px 14px}.hsm-chat-panel{left:14px;bottom:158px}}
