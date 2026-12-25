@@ -1,0 +1,7 @@
+name = "hsm-telegram-auth"
+main = "telegram-auth.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# TELEGRAM_BOT_TOKEN is a Worker secret set in the Cloudflare dashboard.
+# Never put the bot token in this file or anywhere in GitHub.
