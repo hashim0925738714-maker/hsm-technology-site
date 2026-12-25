@@ -3,5 +3,16 @@ main = "telegram-auth.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
 
-# TELEGRAM_BOT_TOKEN is a Worker secret set in the Cloudflare dashboard.
-# Never put the bot token in this file or anywhere in GitHub.
+# Free KV namespace for store orders/products/settings (no payment data in code).
+[[kv_namespaces]]
+binding = "STORE_KV"
+id = "002e5d05397c4697aea49a4ec35cc0e9"
+
+[vars]
+ALLOWED_ORIGIN = "https://hashim0925738714-maker.github.io"
+ADMIN_USERNAME = "HSM_TECHNOLOGY"
+BOT_USERNAME = "HSMTechnologyLoginBot"
+SITE_URL = "https://hashim0925738714-maker.github.io/hsm-technology-site"
+
+# Secrets set in Cloudflare dashboard only (never in GitHub):
+# TELEGRAM_BOT_TOKEN, WEBHOOK_SECRET. Optional: SESSION_SECRET.
