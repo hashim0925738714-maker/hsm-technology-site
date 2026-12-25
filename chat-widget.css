@@ -1,0 +1,25 @@
+/* HSM TECHNOLOGY - free self-hosted AI chat widget (no external service) */
+.hsm-chat-launcher{position:fixed;left:22px;bottom:100px;z-index:9998;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;font:700 15px system-ui,'Segoe UI',Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgba(37,99,235,.42)}
+.hsm-chat-launcher:hover{transform:translateY(-2px)}
+.hsm-chat-launcher img{width:26px;height:26px;border-radius:7px;background:#fff}
+.hsm-chat-panel{position:fixed;left:22px;bottom:168px;z-index:9999;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100dvh - 190px));display:none;flex-direction:column;overflow:hidden;border:1px solid #263247;border-radius:20px;background:#0f172a;color:#f8fafc;box-shadow:0 24px 70px rgba(0,0,0,.5);font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;text-align:right}
+.hsm-chat-panel.open{display:flex}
+.hsm-chat-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(135deg,#1d4ed8,#0891b2)}
+.hsm-chat-head img{width:42px;height:42px;border-radius:11px;background:#fff}
+.hsm-chat-head strong{display:block;font-size:16px}
+.hsm-chat-head small{opacity:.88}
+.hsm-chat-close{margin-inline-start:auto;border:0;background:rgba(255,255,255,.18);color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.hsm-chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#0b1220}
+.hsm-msg{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.hsm-msg.bot{align-self:flex-start;background:#1e293b;border-bottom-right-radius:5px}
+.hsm-msg.user{align-self:flex-end;background:#2563eb;border-bottom-left-radius:5px}
+.hsm-msg a{color:#7dd3fc;font-weight:700}
+.hsm-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#0b1220;border-top:1px solid #1e293b}
+.hsm-quick button{border:1px solid #2563eb;background:transparent;color:#93c5fd;border-radius:999px;padding:6px 11px;cursor:pointer;font:600 13px inherit}
+.hsm-quick button:hover{background:#2563eb;color:#fff}
+.hsm-chat-form{display:flex;gap:8px;padding:12px;background:#111c30;border-top:1px solid #263247}
+.hsm-chat-form input{flex:1;min-width:0;border:1px solid #334155;border-radius:999px;background:#0b1220;color:#fff;padding:11px 15px;font:400 14.5px inherit;outline:none}
+.hsm-chat-form input:focus{border-color:#38bdf8}
+.hsm-chat-form button{border:0;border-radius:999px;background:#2563eb;color:#fff;padding:0 18px;font:700 14.5px inherit;cursor:pointer}
+.hsm-typing{opacity:.75}
+@media(max-width:560px){.hsm-chat-launcher{left:14px;bottom:92px;padding:11px 14px}.hsm-chat-panel{left:14px;bottom:158px}}
