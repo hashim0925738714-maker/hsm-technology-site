@@ -1,5 +1,5 @@
-const CACHE='hsm-tech-v4-premium';
-const ASSETS=['.','index.html','bots.html','verify.html','style.css','script.js','premium.css?v=1','premium.js?v=1','chat-widget.css','chat-widget.js','favicon.svg','icon.svg','hero.webp','manifest.webmanifest'];
+const CACHE='hsm-tech-v5-english';
+const ASSETS=['.','index.html','en.html','bots.html','verify.html','style.css','script.js','premium.css?v=3','premium.js?v=3','chat-widget.css','chat-widget.js','favicon.svg','icon.svg','hero.webp','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
