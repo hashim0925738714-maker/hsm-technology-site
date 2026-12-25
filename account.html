@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; frame-src https://oauth.telegram.org https://telegram.org; connect-src 'self' https://hsm-telegram-auth.stars-249bot.workers.dev; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'">
+<title>حسابي | HSM TECHNOLOGY</title>
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at 20% 0,#24304d 0,#0a0f1e 48%,#05070d 100%);color:#f7f2df;min-height:100vh}
+a{color:#f5d67b}.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,5vw,64px)}.brand{text-decoration:none;color:#fff;font-size:22px}.brand b{color:#f5d67b}.brand span{letter-spacing:3px;font-size:15px;margin-inline-start:8px}
+main{display:grid;place-items:center;padding:36px 18px 70px}.card{width:min(560px,100%);background:rgba(13,18,34,.88);border:1px solid rgba(212,175,55,.42);border-radius:24px;padding:clamp(24px,5vw,44px);box-shadow:0 24px 70px rgba(0,0,0,.45);text-align:center}
+.badge{display:inline-block;padding:7px 13px;border-radius:999px;background:rgba(42,171,238,.14);color:#8fd8ff;font-weight:800}h1{font-size:clamp(30px,6vw,46px);margin:18px 0 10px}p{line-height:1.9;color:#d9d4c3}.status{min-height:34px;font-weight:700;color:#f5d67b}.status.is-error{color:#ff9b9b}.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;margin:12px auto}.username{font-size:20px;color:#8fd8ff;direction:ltr}.muted{color:#aaa58f}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}.primary{background:#d4af37;color:#171106}.danger{background:transparent;color:#ffb0b0;border:1px solid rgba(255,120,120,.55)}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><b>HSM</b><span>TECHNOLOGY</span></a></header>
+<main id="hsm-auth-root" data-page="account">
+<section class="card" aria-labelledby="account-title">
+<span class="badge">Telegram • جلسة آمنة</span>
+<h1 id="account-title">حسابي</h1>
+<p class="status" id="hsm-auth-status" role="status">جارٍ التحقق من الجلسة...</p>
+<div id="hsm-profile-card" hidden>
+<img class="photo" id="hsm-profile-photo" alt="صورة حساب Telegram" hidden>
+<h2 id="hsm-profile-name"></h2>
+<p class="username" id="hsm-profile-username"></p>
+<p class="muted" id="hsm-profile-id" dir="ltr"></p>
+<div class="actions">
+<a class="btn primary" href="index.html">العودة إلى الرئيسية</a>
+<button class="btn danger" id="hsm-logout" type="button">تسجيل الخروج</button>
+</div>
+</div>
+</section>
+</main>
+<script src="auth.js" defer></script>
+</body>
+</html>
