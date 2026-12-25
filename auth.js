@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var BOT_USERNAME = ''; // Public username only, filled after the dedicated bot is created.
+  var BOT_USERNAME = 'HSMTechnologyLoginBot'; // Public username only, filled after the dedicated bot is created.
   var WORKER_URL = 'https://hsm-telegram-auth.stars-249bot.workers.dev';
   var TOKEN_KEY = 'hsm-telegram-session';
   var PROFILE_KEY = 'hsm-telegram-profile';
