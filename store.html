@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>متجر HSM TECHNOLOGY | منتجات بالطلب</title>
-<meta name="description" content="قوالب بوتات ومواقع وتطبيقات HSM بالطلب بأسعار 30,000 و60,000 و100,000 جنيه سوداني. الدفع الإلكتروني معطّل حالياً حتى تجهيز الملفات الحقيقية واختبارها.">
+<meta name="description" content="قوالب بوتات ومواقع وتطبيقات HSM بالطلب بأسعار 30,000 و60,000 و100,000 جنيه سوداني. الطلب عبر تيليجرام: ادفع النصف مقدماً عند تأكيد الطلب، والنصف الثاني عند التسليم.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -22,8 +22,8 @@
 <p>قوالب بوتات ومواقع وتطبيقات تُجهّز وتُخصّص حسب طلبك. هذه منتجات بالطلب، وليست ملفات تنزيل فوري.</p>
 </section>
 <div class="notice" role="status">
-<strong>الدفع الإلكتروني معطّل حالياً.</strong><br>
-<span id="payment-status">لن نفعّل الدفع حتى تجهيز الملفات الحقيقية ورفعها واختبار الطلب والدفع والتسليم من البداية إلى النهاية. لا ترسل أي مبلغ الآن، ولا يوجد ملف تنزيل وهمي أو فوري لهذه المنتجات.</span>
+<strong>اطلب عبر تيليجرام.</strong><br>
+ادفع النصف مقدماً عند تأكيد الطلب، والنصف الثاني عند التسليم. <a href="https://t.me/HSM_TECHNOLOGY" target="_blank" rel="noopener">راسلنا في تيليجرام لبدء طلبك</a>
 </div>
 <section class="grid" aria-label="منتجات HSM">
 <article class="card" data-slug="hsm-bot-template" data-price-sdg="30000">
@@ -31,7 +31,7 @@
 <h2>قالب بوت HSM</h2>
 <div class="price">30,000 <small>SDG · جنيه سوداني</small></div>
 <p>قالب بوت قابل للتخصيص حسب نشاطك وطريقة الطلب أو الخدمة التي تريدها، ويُجهّز بعد تأكيد تفاصيل الطلب.</p>
-<div class="meta">المعرّف: hsm-bot-template<br>التسليم: بعد تجهيز المنتج واختباره، وليس تنزيلاً فورياً.</div>
+<div class="meta">المعرّف: hsm-bot-template<br>الطلب عبر تيليجرام — الدفع: النصف مقدماً، والنصف الثاني عند التسليم.</div>
 <a class="order" href="https://t.me/HSM_TECHNOLOGY" target="_blank" rel="noopener">اطلب قالب البوت عبر تيليجرام</a>
 </article>
 <article class="card" data-slug="hsm-website-template" data-price-sdg="60000">
@@ -39,7 +39,7 @@
 <h2>قالب موقع HSM</h2>
 <div class="price">60,000 <small>SDG · جنيه سوداني</small></div>
 <p>قالب موقع قابل للتخصيص بهوية نشاطك وصفحاته ومحتواه، ويُجهّز بعد تأكيد تفاصيل الطلب.</p>
-<div class="meta">المعرّف: hsm-website-template<br>التسليم: بعد تجهيز المنتج واختباره، وليس تنزيلاً فورياً.</div>
+<div class="meta">المعرّف: hsm-website-template<br>الطلب عبر تيليجرام — الدفع: النصف مقدماً، والنصف الثاني عند التسليم.</div>
 <a class="order" href="https://t.me/HSM_TECHNOLOGY" target="_blank" rel="noopener">اطلب قالب الموقع عبر تيليجرام</a>
 </article>
 <article class="card" data-slug="hsm-app-template" data-price-sdg="100000">
@@ -47,17 +47,17 @@
 <h2>قالب تطبيق HSM</h2>
 <div class="price">100,000 <small>SDG · جنيه سوداني</small></div>
 <p>قالب تطبيق قابل للتخصيص حسب فكرة مشروعك وشاشاته وخدماته، ويُجهّز بعد تأكيد تفاصيل الطلب.</p>
-<div class="meta">المعرّف: hsm-app-template<br>التسليم: بعد تجهيز المنتج واختباره، وليس تنزيلاً فورياً.</div>
+<div class="meta">المعرّف: hsm-app-template<br>الطلب عبر تيليجرام — الدفع: النصف مقدماً، والنصف الثاني عند التسليم.</div>
 <a class="order" href="https://t.me/HSM_TECHNOLOGY" target="_blank" rel="noopener">اطلب قالب التطبيق عبر تيليجرام</a>
 </article>
 </section>
 <a class="back" href="index.html">← العودة إلى الصفحة الرئيسية</a>
 </main>
-<script>
-fetch('https://hsm-telegram-auth.stars-249bot.workers.dev/store/status')
-.then(function(r){return r.json()})
-.then(function(s){if(s&&(s.enabled||s.payment_enabled)){document.getElementById('payment-status').textContent='حالة الدفع تغيّرت في الخادم؛ راجع صفحة الشراء الرسمية قبل إرسال أي مبلغ.'}})
-.catch(function(){});
-</script>
+
+
+
+
+
+
 </body>
 </html>
