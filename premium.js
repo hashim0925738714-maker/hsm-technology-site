@@ -61,6 +61,18 @@ var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.pr
 var install=document.createElement('div');install.id='hsm-install';install.innerHTML='<span>📲 ثبّت موقع HSM TECHNOLOGY كتطبيق على جهازك</span><span><button id="hsm-install-btn">تثبيت</button> <button id="hsm-install-x" style="background:transparent;color:#fff">لاحقاً</button></span>';document.body.appendChild(install);
 $('#hsm-install-x').onclick=function(){install.classList.remove('show')};
 
+/* HSM Premium v3 + SEO for Bing/Yandex/DuckDuckGo (keeps login, gallery, chat untouched) */
+(function(){'use strict';if(window.__hsmV3)return;window.__hsmV3=1;var base='https://hashim0925738714-maker.github.io/hsm-technology-site/';function meta(attr,key,val){if(document.querySelector('meta['+attr+'="'+key+'"]'))return;var m=document.createElement('meta');m.setAttribute(attr,key);m.content=val;document.head.appendChild(m)}
+meta('property','og:image',base+'hero.webp');meta('property','og:image:alt','HSM TECHNOLOGY');meta('name','twitter:image',base+'hero.webp');meta('name','twitter:title',document.title);meta('name','author','HSM TECHNOLOGY');meta('name','publisher','HSM TECHNOLOGY');meta('name','geo.region','SD');meta('name','rating','general');meta('name','revisit-after','7 days');
+[['ar',base],['x-default',base]].forEach(function(p){if(!document.querySelector('link[hreflang="'+p[0]+'"]')){var l=document.createElement('link');l.rel='alternate';l.hreflang=p[0];l.href=p[1];document.head.appendChild(l)}});
+if(!document.querySelector('link[rel="sitemap"]')){var s=document.createElement('link');s.rel='sitemap';s.type='application/xml';s.href=base+'sitemap.xml';document.head.appendChild(s)}
+var qa=[];document.querySelectorAll('#faq details,.faq details').forEach(function(d){var q=d.querySelector('summary'),a=d.querySelector('p,div');if(q&&a)qa.push({'@type':'Question',name:q.textContent.trim(),acceptedAnswer:{'@type':'Answer',text:a.textContent.trim()}})});
+var graph=[{'@type':'WebSite',name:'HSM TECHNOLOGY',url:base,inLanguage:'ar'},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'HSM TECHNOLOGY',item:base}]}];if(qa.length)graph.push({'@type':'FAQPage',mainEntity:qa});
+var ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.appendChild(ld);
+var foot=document.querySelector('footer');if(foot&&!document.querySelector('.hsm-clock')){var c=document.createElement('div');c.className='hsm-clock';c.setAttribute('aria-label','توقيت الخرطوم');foot.appendChild(c);var tick=function(){try{c.textContent='🕐 الخرطوم: '+new Intl.DateTimeFormat('ar-SD',{timeZone:'Africa/Khartoum',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}catch(e){c.textContent=''}};tick();setInterval(tick,1000)}
+document.querySelectorAll('img').forEach(function(img){if(!img.title&&img.alt)img.title=img.alt});
+})();
+
 /* Telegram login: load the public auth UI on every page. */
 (function(){var s=document.createElement('script');s.src=location.pathname.replace(/[^/]*$/,'')+'auth.js';s.defer=true;document.head.appendChild(s);})();
 $('#hsm-install-btn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){install.classList.remove('show');deferred=null})}};
