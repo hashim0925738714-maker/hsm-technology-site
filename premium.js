@@ -62,7 +62,7 @@ var install=document.createElement('div');install.id='hsm-install';install.inner
 $('#hsm-install-x').onclick=function(){install.classList.remove('show')};
 $('#hsm-install-btn').onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){install.classList.remove('show');deferred=null})}};
 /* Homepage premium sections */
-var isHome=/(^\/$|index\.html$)/.test(location.pathname);
+var isHome=/(index\.html$|\/$)/.test(location.pathname);
 if(isHome&&!$('#calculator')){
 var wrap=document.createElement('div');
 wrap.innerHTML=
