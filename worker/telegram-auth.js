@@ -67,19 +67,19 @@ async function kvList(env, prefix, limit = 100) {
   return out;
 }
 async function audit(env, actor, action, target, detail) { try { await env.STORE_KV.put('audit:' + Date.now() + ':' + crypto.randomUUID(), JSON.stringify({ actor, action, target, detail: detail || '', at: nowIso() })); } catch {} }
-function methodConfigured(s, m) { return m === 'bankak' ? !!(s.bankak_number && s.bankak_name) : m === 'mycash' ? !!(s.mycash_number && s.mycash_name) : false; }
+function methodConfigured(s, m) { return m === 'bankak' ? !!(s.bankak_number && s.bankak_name) : m === 'mycash' ? !!(s.mycash_number && s.mycash_name) : m === 'ocash' ? !!(s.ocash_number && s.ocash_name) : false; }
 async function readiness(env, s) {
   const products = env.STORE_KV ? await kvList(env, 'product:') : [];
   const readyProducts = products.filter((p) => p.active && p.file_id && p.price_sdg > 0);
-  const checks = { kv_bound: !!env.STORE_KV, admin_bound: !!s.admin_id, admin_chat_linked: !!s.admin_chat_id, bankak_configured: methodConfigured(s, 'bankak'), mycash_configured: methodConfigured(s, 'mycash'), webhook_set: !!s.webhook_set, products_ready: readyProducts.length };
-  checks.ready_to_enable = checks.kv_bound && checks.admin_bound && checks.admin_chat_linked && checks.webhook_set && (checks.bankak_configured || checks.mycash_configured) && checks.products_ready > 0;
+  const checks = { kv_bound: !!env.STORE_KV, admin_bound: !!s.admin_id, admin_chat_linked: !!s.admin_chat_id, bankak_configured: methodConfigured(s, 'bankak'), mycash_configured: methodConfigured(s, 'mycash'), ocash_configured: methodConfigured(s, 'ocash'), webhook_set: !!s.webhook_set, products_ready: readyProducts.length };
+  checks.ready_to_enable = checks.kv_bound && checks.admin_bound && checks.admin_chat_linked && checks.webhook_set && (checks.bankak_configured || checks.mycash_configured || checks.ocash_configured) && checks.products_ready > 0;
   checks.enabled = !!s.payments_enabled && checks.ready_to_enable;
   return { checks, products };
 }
 function publicProduct(p, enabled) { return { slug: p.slug, name: p.name, description: p.description || '', price_sdg: p.price_sdg, has_file: !!p.file_id, purchasable: !!(enabled && p.active && p.file_id && p.price_sdg > 0) }; }
 function publicOrder(o, s, forOwner) {
   const out = { id: o.id, product_slug: o.product_slug, product_name: o.product_name, price_sdg: o.price_sdg, method: o.method, status: o.status, txn_ref: o.txn_ref || '', duplicate_txn: !!o.duplicate_txn, review_note: o.review_note || '', created_at: o.created_at, updated_at: o.updated_at, receipt_at: o.receipt_at || null };
-  if (forOwner && (o.status === 'awaiting_receipt' || o.status === 'rejected') && s) out.payment_instructions = o.method === 'bankak' ? { method: 'bankak', number: s.bankak_number, name: s.bankak_name } : { method: 'mycash', number: s.mycash_number, name: s.mycash_name };
+  if (forOwner && (o.status === 'awaiting_receipt' || o.status === 'rejected') && s) out.payment_instructions = { method: o.method, number: s[o.method + '_number'] || '', name: s[o.method + '_name'] || '' };
   return out;
 }
 /* ---------- Telegram API ---------- */
@@ -176,7 +176,7 @@ async function handleWebhook(request, env) {
 /* ---------- Store routes ---------- */
 async function storeStatus(request, env) {
   const s = await getSettings(env); const { checks, products } = await readiness(env, s);
-  return json(request, env, { ok: true, enabled: checks.enabled, ready_to_enable: checks.ready_to_enable, bankak_available: checks.bankak_configured, mycash_available: checks.mycash_configured, products_ready: checks.products_ready, products: products.filter((p) => p.active).map((p) => publicProduct(p, checks.enabled)), message: checks.enabled ? '' : 'الدفع والتنزيلات قيد التجهيز ولم تُفعّل بعد.' });
+  return json(request, env, { ok: true, enabled: checks.enabled, ready_to_enable: checks.ready_to_enable, bankak_available: checks.bankak_configured, mycash_available: checks.mycash_configured, ocash_available: checks.ocash_configured, products_ready: checks.products_ready, products: products.filter((p) => p.active).map((p) => publicProduct(p, checks.enabled)), message: checks.enabled ? '' : 'الدفع والتنزيلات قيد التجهيز ولم تُفعّل بعد.' });
 }
 async function createOrder(request, env) {
   const user = await verifySession(request, env); if (!user) return err(request, env, 401, 'unauthorized', 'سجّل الدخول عبر Telegram أولاً.');
@@ -223,7 +223,7 @@ async function uploadReceipt(request, env, orderId) {
   const txnRef = String(form.get('txn_ref') || '').trim().slice(0, 64);
   let duplicate = false;
   if (txnRef) { const h = bytesToHex(await sha256Bytes(o.method + ':' + txnRef.toLowerCase())); const prev = await env.STORE_KV.get('txn:' + h); duplicate = !!(prev && prev !== o.id); if (!prev) await env.STORE_KV.put('txn:' + h, o.id); }
-  const caption = '🧾 <b>إيصال دفع جديد — يحتاج مراجعة يدوية</b>\nالطلب: <code>' + esc(o.id) + '</code>\nالمنتج: ' + esc(o.product_name) + '\nالمبلغ المطلوب: <b>' + o.price_sdg.toLocaleString('en-US') + ' ج.س</b>\nالوسيلة: ' + (o.method === 'bankak' ? 'Bankak' : 'MyCash') + '\nالعميل: ' + esc(o.username ? '@' + o.username : String(o.user_id)) + (txnRef ? '\nرقم العملية: <code>' + esc(txnRef) + '</code>' : '') + (duplicate ? '\n⚠️ <b>رقم عملية مكرر في طلب آخر!</b>' : '') + '\nتحقق من وصول المبلغ فعلياً قبل الاعتماد.';
+  const caption = '🧾 <b>إيصال دفع جديد — يحتاج مراجعة يدوية</b>\nالطلب: <code>' + esc(o.id) + '</code>\nالمنتج: ' + esc(o.product_name) + '\nالمبلغ المطلوب: <b>' + o.price_sdg.toLocaleString('en-US') + ' ج.س</b>\nالوسيلة: ' + ({ bankak: 'Bankak', mycash: 'MyCash', ocash: 'Ocash' }[o.method] || o.method) + '\nالعميل: ' + esc(o.username ? '@' + o.username : String(o.user_id)) + (txnRef ? '\nرقم العملية: <code>' + esc(txnRef) + '</code>' : '') + (duplicate ? '\n⚠️ <b>رقم عملية مكرر في طلب آخر!</b>' : '') + '\nتحقق من وصول المبلغ فعلياً قبل الاعتماد.';
   const keyboard = { inline_keyboard: [[{ text: '✅ اعتماد', callback_data: 'approve:' + o.id }, { text: '❌ رفض', callback_data: 'reject:' + o.id }]] };
   let result;
   try {
@@ -276,11 +276,11 @@ async function adminRoute(request, env, url, parts) {
   if (auth.error) return err(request, env, auth.error[0], auth.error[1], auth.error[2]);
   const { user } = auth; let s = auth.settings;
   const sub = parts.slice(1).join('/');
-  if (request.method === 'GET' && sub === 'me') { const { checks } = await readiness(env, s); return json(request, env, { ok: true, admin: { id: user.id, username: user.username }, settings: { payments_enabled: s.payments_enabled, bankak_number: s.bankak_number, bankak_name: s.bankak_name, mycash_number: s.mycash_number, mycash_name: s.mycash_name, admin_id: s.admin_id, admin_chat_linked: !!s.admin_chat_id, webhook_set: !!s.webhook_set }, checks }); }
+  if (request.method === 'GET' && sub === 'me') { const { checks } = await readiness(env, s); return json(request, env, { ok: true, admin: { id: user.id, username: user.username }, settings: { payments_enabled: s.payments_enabled, bankak_number: s.bankak_number, bankak_name: s.bankak_name, mycash_number: s.mycash_number, mycash_name: s.mycash_name, ocash_number: s.ocash_number, ocash_name: s.ocash_name, admin_id: s.admin_id, admin_chat_linked: !!s.admin_chat_id, webhook_set: !!s.webhook_set }, checks }); }
   if (request.method === 'PUT' && sub === 'settings') {
     const b = await readJson(request); if (!b) return err(request, env, 400, 'bad_json', 'طلب غير صالح.');
-    for (const k of ['bankak_number', 'mycash_number']) { const v = String(b[k] ?? s[k]).trim(); if (v && !/^[+0-9][0-9 \-]{4,23}$/.test(v)) return err(request, env, 400, 'bad_number', 'رقم الحساب غير صالح: ' + k); s[k] = v; }
-    for (const k of ['bankak_name', 'mycash_name']) s[k] = String(b[k] ?? s[k]).trim().slice(0, 80);
+    for (const k of ['bankak_number', 'mycash_number', 'ocash_number']) { const v = String(b[k] ?? s[k]).trim(); if (v && !/^[+0-9][0-9 \-]{4,23}$/.test(v)) return err(request, env, 400, 'bad_number', 'رقم الحساب غير صالح: ' + k); s[k] = v; }
+    for (const k of ['bankak_name', 'mycash_name', 'ocash_name']) s[k] = String(b[k] ?? s[k]).trim().slice(0, 80);
     await putSettings(env, s); await audit(env, user.id, 'settings_updated', 'settings', '');
     const { checks } = await readiness(env, s); return json(request, env, { ok: true, checks });
   }
