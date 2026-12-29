@@ -1,24 +1,73 @@
 {
   "name": "HSM TECHNOLOGY السودان - هاشم",
   "short_name": "HSM",
-  "description": "HSM TECHNOLOGY السودان - هاشم | حلول تقنية وذكاء اصطناعي: مواقع وبوتات وأتمتة وتصميم",
+  "description": "HSM TECHNOLOGY — حلول رقمية برؤية سودانية: مواقع وتطبيقات وبوتات وذكاء اصطناعي.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050b08",
-  "theme_color": "#f59e0b",
-  "categories": ["business", "productivity", "technology"],
+  "background_color": "#070d09",
+  "theme_color": "#00ff88",
+  "categories": [
+    "business",
+    "productivity",
+    "technology"
+  ],
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "حاسبة الأسعار", "short_name": "الأسعار", "url": "index.html#calculator", "icons": [{ "src": "icon.svg", "sizes": "192x192" }] },
-    { "name": "بوتات تيليجرام", "short_name": "البوتات", "url": "bots.html", "icons": [{ "src": "icon.svg", "sizes": "192x192" }] },
-    { "name": "المعرض", "short_name": "المعرض", "url": "index.html#gallery", "icons": [{ "src": "icon.svg", "sizes": "192x192" }] }
+    {
+      "name": "حاسبة الأسعار",
+      "short_name": "الأسعار",
+      "url": "index.html#calculator",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "بوتات تيليجرام",
+      "short_name": "البوتات",
+      "url": "bots.html",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "المعرض",
+      "short_name": "المعرض",
+      "url": "index.html#gallery",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
