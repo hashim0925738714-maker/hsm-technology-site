@@ -168,7 +168,8 @@ featuredTemplates.forEach((item,index)=>{
  [['استعراض الخدمة','استعراض الخدمة'],['إرسال طلب تجريبي','إرسال طلب تجريبي'],['إغلاق التجربة','إغلاق التجربة']].forEach(([label,value])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>showReply(value));tryActions.appendChild(b)});
  tryBtn.addEventListener('click',()=>{tryPanel.hidden=!tryPanel.hidden;tryBtn.textContent=tryPanel.hidden?'▶ جرّب البوت تفاعلياً':'إخفاء التجربة';tryChat.textContent='🤖 '+item[1]+'\\nأهلاً بك! اختار استعراض الخدمة أو إرسال طلب تجريبي.';});
  tryPanel.append(tryChat,tryActions,tryNote);
- card.append(art,tag,h,p,packageBox,demo,tryBtn,tryPanel,d,a);featuredGrid.appendChild(card);
+ const detail=document.createElement('a');detail.className='btn';detail.style.background='#14251b';detail.style.color='var(--green)';detail.style.border='1px solid var(--green)';detail.style.marginTop='0';detail.href='bot.html?id='+(index+1);detail.textContent='عرض صفحة تفاصيل القالب';
+ card.append(art,tag,h,p,packageBox,demo,tryBtn,tryPanel,detail,d,a);featuredGrid.appendChild(card);
 });
 
 const platforms=['تيليجرام','واتساب','فيسبوك'];
