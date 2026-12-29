@@ -17,7 +17,7 @@ a{color:inherit}.hero{padding:46px 18px 34px;text-align:center;border-bottom:1px
 .brand{color:var(--green);font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(25px,5vw,42px);margin:8px 0}.hero p{max-width:760px;margin:8px auto;color:var(--muted)}
 main{max-width:1120px;margin:auto;padding:22px 16px 50px}.notice{background:#10251a;border:1px solid #23613e;border-radius:15px;padding:14px 16px;margin:0 0 20px;color:#d9ffea}
 .tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#101c16;color:#fff;font-size:15px;min-width:0}
-.count{color:var(--muted);font-size:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:8px;min-width:0}.card h3{margin:0;color:#effff5;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;color:var(--green);font-size:12px;border:1px solid #23613e;border-radius:30px;padding:2px 9px;width:max-content}
+.count{color:var(--muted);font-size:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:8px;min-width:0}.card h3{margin:0;color:#effff5;font-size:18px}.template-art{height:142px;border:1px solid rgba(0,255,136,.22);border-radius:13px;overflow:hidden;background:#07110d;margin-bottom:5px}.template-art img{display:block;width:100%;height:100%;object-fit:cover}.template-art-label{font-size:12px;color:#b7c9bf;letter-spacing:2px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;color:var(--green);font-size:12px;border:1px solid #23613e;border-radius:30px;padding:2px 9px;width:max-content}
 details{color:#d9e9df;font-size:14px;margin:5px 0}summary{cursor:pointer;color:var(--green);font-weight:bold}.btn{display:block;text-align:center;text-decoration:none;background:var(--green);color:#04150b;padding:11px 14px;border-radius:11px;font-weight:800;margin-top:auto}.btn:hover{filter:brightness(.92)}
 .more{display:block;width:100%;padding:13px;margin:20px 0;border:1px solid var(--green);border-radius:12px;background:transparent;color:var(--green);font-weight:bold;font-size:15px;cursor:pointer}
 .pricing{margin-top:35px}.pricing h2,.how h2{text-align:center;color:var(--green)}.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.price{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.price h3{margin:0 0 5px}.amount{font-size:24px;color:var(--green);font-weight:bold}.price p{color:var(--muted);font-size:14px;margin:7px 0}
@@ -88,13 +88,16 @@ const featuredTemplates=[
 const featuredGrid=document.getElementById('featured-templates');
 featuredTemplates.forEach((item,index)=>{
  const card=document.createElement('article');card.className='card';
+ const art=document.createElement('div');art.className='template-art';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d20"/><stop offset="1" stop-color="#050b08"/></linearGradient><radialGradient id="r"><stop stop-color="#00ff88" stop-opacity=".24"/><stop offset="1" stop-color="#00ff88" stop-opacity="0"/></radialGradient></defs><rect width="640" height="300" rx="22" fill="url(#g)"/><circle cx="320" cy="145" r="145" fill="url(#r)"/><path d="M28 245H612" stroke="#00ff88" stroke-opacity=".35"/><text x="320" y="42" text-anchor="middle" fill="#00ff88" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">HSM TECHNOLOGY</text><text x="320" y="174" text-anchor="middle" font-size="92">'+item[0]+'</text><text x="320" y="222" text-anchor="middle" fill="#f4fff8" font-family="Tahoma,Arial,sans-serif" font-size="24" font-weight="700">'+item[1]+'</text><text x="320" y="270" text-anchor="middle" fill="#00ff88" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">SUDAN • DIGITAL SOLUTIONS</text></svg>';
+ const img=document.createElement('img');img.alt='تصميم '+item[1]+' — HSM TECHNOLOGY';img.loading='lazy';img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);art.appendChild(img);
  const tag=document.createElement('span');tag.className='tag';tag.textContent='قالب HSM رقم '+(index+1);
  const h=document.createElement('h3');h.textContent=item[0]+' '+item[1];
  const p=document.createElement('p');p.textContent=item[2];
  const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
  a.href='https://wa.me/249925738714?text='+encodeURIComponent('السلام عليكم HSM TECHNOLOGY، داير أطلب قالب البوت التالي:\n'+item[1]+'\nالمميزات المطلوبة:');
  a.textContent='اطلب القالب';
- card.append(tag,h,p,a);featuredGrid.appendChild(card);
+ card.append(art,tag,h,p,a);featuredGrid.appendChild(card);
 });
 
 const platforms=['تيليجرام','واتساب','فيسبوك'];
