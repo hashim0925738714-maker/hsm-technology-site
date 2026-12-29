@@ -132,7 +132,7 @@ featuredTemplates.forEach((item,index)=>{
  const workflow=document.createElement('p');workflow.textContent='طريقة العمل: '+item[5];body.appendChild(workflow);
  d.append(s,body);
  const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
- a.href='https://wa.me/249925738714?text='+encodeURIComponent('السلام عليكم HSM TECHNOLOGY، داير أطلب قالب البوت التالي:\n'+item[1]+'\nالوصف: '+item[2]+'\nالمميزات: '+item[3].join('، ')+'\nمناسب لـ: '+item[4]+'\nالخصائص الإضافية المطلوبة:');
+ a.href='https://wa.me/249925738714?text='+encodeURIComponent('السلام عليكم HSM TECHNOLOGY، داير أطلب قالب البوت التالي:\n'+item[1]+'\nالوصف: '+item[2]+'\nالمميزات: '+item[3].join('، ')+'\nمناسب لـ: '+item[4]+'\nالسعر الاسترشادي: '+plan[0]+'\nمدة التنفيذ التقديرية: '+plan[1]+'\nالتسليم المبدئي: '+plan[2]+'\nالخصائص الإضافية المطلوبة:');
  a.textContent='اطلب القالب';
  card.append(art,tag,h,p,packageBox,d,a);featuredGrid.appendChild(card);
 });
