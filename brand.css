@@ -78,3 +78,13 @@ h1,.hero h1,.hsm-title{background:none!important;background-image:none!important
 #faq .hsm-faq summary{padding:16px 2px;cursor:pointer;font-weight:800;color:#f3fff8}
 #faq .hsm-faq details p{padding:0 2px 16px;color:#a7b9ae;line-height:1.9;margin:0}
 #calculator .actions{margin-top:28px}
+
+/* HSM customer request form */
+.hsm-project-form{max-width:720px;margin:0 auto;padding:24px;border:1px solid rgba(0,255,136,.22);border-radius:18px;background:#0a150e;display:grid;gap:10px}
+.hsm-project-form label{font-weight:700;color:#dce9e0;margin-top:8px}
+.hsm-project-form input,.hsm-project-form select,.hsm-project-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid rgba(0,255,136,.24);border-radius:10px;background:#07100a;color:#f3fff8;font:inherit;min-height:46px}
+.hsm-project-form input:focus,.hsm-project-form select:focus,.hsm-project-form textarea:focus{outline:2px solid #00ff88;outline-offset:2px}
+.hsm-project-form textarea{resize:vertical;line-height:1.7}
+.hsm-project-form button{margin-top:12px;cursor:pointer}
+.hsm-form-note{font-size:13px;color:#a7b9ae;line-height:1.7;margin:4px 0 0}
+@media(max-width:560px){.hsm-project-form{padding:17px;margin:0 12px}.hsm-project-form input,.hsm-project-form select,.hsm-project-form textarea{font-size:16px}}
