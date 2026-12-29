@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب تنفيذ مشروع | HSM TECHNOLOGY</title>
+<meta name="description" content="أرسل طلب تنفيذ بوت أو مشروع رقمي إلى HSM TECHNOLOGY.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#07110d">
+<link rel="stylesheet" href="brand.css?v=1"><link rel="stylesheet" href="chat-widget.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#123522,#07110d 48%);color:#f4fff8;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{text-align:center;padding:32px 16px;border-bottom:1px solid #244334}.brand{color:#00ff88;font-weight:900;letter-spacing:1px}h1{font-size:clamp(25px,5vw,38px);margin:8px 0}header p{color:#b7c9bf;margin:0}
+main{max-width:760px;margin:auto;padding:22px 15px 50px}.panel{background:#101c16;border:1px solid #244334;border-radius:17px;padding:18px}.notice{background:#0a1710;border:1px dashed #286344;border-radius:11px;padding:12px;color:#d9ffea;font-size:13px;margin-bottom:16px}
+label{display:block;color:#dffff0;font-weight:bold;margin:12px 0 5px}input,select,textarea{width:100%;padding:13px;border:1px solid #315440;border-radius:10px;background:#09150e;color:#fff;font:inherit;font-size:15px}textarea{min-height:115px;resize:vertical}.hint{font-size:12px;color:#a9bdb1;margin-top:4px}.btn{display:block;width:100%;border:0;border-radius:11px;padding:13px;background:#00ff88;color:#04150b;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer}.back{display:block;text-align:center;color:#00ff88;margin-top:14px}.required{color:#00ff88}footer{text-align:center;color:#b7c9bf;padding:20px;border-top:1px solid #244334}
+</style></head>
+<body>
+<header><div class="brand">HSM TECHNOLOGY</div><h1>📩 طلب تنفيذ مشروع</h1><p>أرسل فكرتك، ونراجعها معك قبل الاتفاق على التنفيذ.</p></header>
+<main><section class="panel">
+<div class="notice">املأ البيانات الأساسية. عند الضغط على زر الإرسال ستُفتح محادثة واتساب برسالة جاهزة. لن يتم حفظ البيانات في هذا الموقع.</div>
+<form id="projectForm">
+<label for="name">اسمك <span class="required">*</span></label><input id="name" required maxlength="80" placeholder="اكتب اسمك">
+<label for="project">نوع المشروع <span class="required">*</span></label><select id="project" required><option value="">اختر نوع المشروع</option><option>بوت تيليجرام</option><option>بوت واتساب</option><option>بوت فيسبوك</option><option>موقع إلكتروني</option><option>تطبيق أندرويد</option><option>ذكاء اصطناعي وأتمتة</option><option>مشروع آخر</option></select>
+<label for="template">القالب أو الفكرة</label><input id="template" maxlength="120" placeholder="مثلاً: بوت متجر أو بوت دعم فني">
+<label for="platform">المنصة المطلوبة</label><select id="platform"><option>غير محدد بعد</option><option>تيليجرام</option><option>واتساب</option><option>فيسبوك</option><option>موقع ويب</option><option>أندرويد</option><option>أكثر من منصة</option></select>
+<label for="budget">الميزانية المتوقعة</label><select id="budget"><option>أحتاج معرفة التكلفة أولاً</option><option>أقل من 30,000 جنيه سوداني</option><option>30,000–50,000 جنيه سوداني</option><option>50,000–100,000 جنيه سوداني</option><option>أكثر من 100,000 جنيه سوداني</option><option>ميزانية قابلة للنقاش</option></select>
+<label for="deadline">موعد التنفيذ المناسب</label><select id="deadline"><option>غير مستعجل</option><option>خلال أسبوع</option><option>خلال أسبوعين</option><option>خلال شهر</option><option>حسب الاتفاق</option></select>
+<label for="features">اشرح الخصائص المطلوبة <span class="required">*</span></label><textarea id="features" required maxlength="1800" placeholder="اشرح كيف تريد المشروع أن يعمل، وما أهم المميزات..."></textarea>
+<label for="contact">وسيلة تواصل إضافية (اختياري)</label><input id="contact" maxlength="100" placeholder="اسم المستخدم أو رقم التواصل">
+<button class="btn" type="submit">إرسال الطلب عبر واتساب</button>
+<p class="hint">لن يبدأ أي تنفيذ أو ربط خدمة مدفوعة إلا بعد مراجعة الطلب وموافقتك على التفاصيل والتكلفة.</p>
+</form><a class="back" href="bots.html">← الرجوع إلى كتالوج البوتات</a>
+</section></main><footer>© HSM TECHNOLOGY — رؤية سودانية.. بتكنولوجيا عالمية</footer>
+<script>
+const form=document.getElementById('projectForm');
+form.addEventListener('submit',e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const message='السلام عليكم HSM TECHNOLOGY، داير أقدم طلب تنفيذ مشروع.\n\nالاسم: '+val('name')+'\nنوع المشروع: '+val('project')+'\nالقالب أو الفكرة: '+(val('template')||'لم أحدد بعد')+'\nالمنصة: '+val('platform')+'\nالميزانية: '+val('budget')+'\nموعد التنفيذ: '+val('deadline')+'\nالخصائص المطلوبة: '+val('features')+'\nوسيلة تواصل إضافية: '+(val('contact')||'غير مذكورة');window.open('https://wa.me/249925738714?text='+encodeURIComponent(message),'_blank','noopener');});
+</script><script src="chat-widget.js" defer></script></body></html>
