@@ -17,7 +17,7 @@ a{color:inherit}.hero{padding:46px 18px 34px;text-align:center;border-bottom:1px
 .brand{color:var(--green);font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(25px,5vw,42px);margin:8px 0}.hero p{max-width:760px;margin:8px auto;color:var(--muted)}
 main{max-width:1120px;margin:auto;padding:22px 16px 50px}.notice{background:#10251a;border:1px solid #23613e;border-radius:15px;padding:14px 16px;margin:0 0 20px;color:#d9ffea}
 .tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#101c16;color:#fff;font-size:15px;min-width:0}
-.count{color:var(--muted);font-size:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:8px;min-width:0}.card h3{margin:0;color:#effff5;font-size:18px}.template-art{height:142px;border:1px solid rgba(0,255,136,.22);border-radius:13px;overflow:hidden;background:#07110d;margin-bottom:5px}.template-art img{display:block;width:100%;height:100%;object-fit:cover}.template-art-label{font-size:12px;color:#b7c9bf;letter-spacing:2px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;color:var(--green);font-size:12px;border:1px solid #23613e;border-radius:30px;padding:2px 9px;width:max-content}
+.count{color:var(--muted);font-size:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;gap:8px;min-width:0}.card h3{margin:0;color:#effff5;font-size:18px}.template-art{height:142px;border:1px solid rgba(0,255,136,.22);border-radius:13px;overflow:hidden;background:#07110d;margin-bottom:5px}.template-art img{display:block;width:100%;height:100%;object-fit:cover}.template-art-label{font-size:12px;color:#b7c9bf;letter-spacing:2px}.card p{margin:0;color:var(--muted);font-size:14px}.package-info{background:#0a1710;border:1px solid #24543a;border-radius:12px;padding:11px;margin:5px 0}.package-info strong{color:var(--green);display:block;margin-bottom:4px}.package-info ul{margin:4px 0 8px;padding-right:20px;color:var(--muted)}.package-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0}.package-meta div{background:#13251a;border-radius:9px;padding:8px}.package-meta small{display:block;color:var(--muted)}.package-meta b{color:#effff5;font-size:14px}.tag{display:inline-block;color:var(--green);font-size:12px;border:1px solid #23613e;border-radius:30px;padding:2px 9px;width:max-content}
 details{color:#d9e9df;font-size:14px;margin:5px 0}summary{cursor:pointer;color:var(--green);font-weight:bold}.btn{display:block;text-align:center;text-decoration:none;background:var(--green);color:#04150b;padding:11px 14px;border-radius:11px;font-weight:800;margin-top:auto}.btn:hover{filter:brightness(.92)}
 .more{display:block;width:100%;padding:13px;margin:20px 0;border:1px solid var(--green);border-radius:12px;background:transparent;color:var(--green);font-weight:bold;font-size:15px;cursor:pointer}
 .pricing{margin-top:35px}.pricing h2,.how h2{text-align:center;color:var(--green)}.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.price{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.price h3{margin:0 0 5px}.amount{font-size:24px;color:var(--green);font-weight:bold}.price p{color:var(--muted);font-size:14px;margin:7px 0}
@@ -55,7 +55,7 @@ details{color:#d9e9df;font-size:14px;margin:5px 0}summary{cursor:pointer;color:v
 <article class="price"><h3>باقة المتجر</h3><div class="amount">60,000 جنيه</div><p>تبدأ من — كتالوج منتجات أو خدمات، تنظيم الطلبات، حالات الطلب، وإدارة أساسية.</p></article>
 <article class="price"><h3>الباقة المتقدمة</h3><div class="amount">100,000 جنيه</div><p>تبدأ من — خصائص أوسع، أتمتة وتقارير ولوحة إدارة حسب نطاق المشروع.</p></article>
 </div>
-<p class="count">الأسعار استرشادية بالجنيه السوداني وليست عرضاً نهائياً. أي ربط خارجي أو بوابة دفع أو خدمة طرف ثالث يخضع للتوفر والموافقة والتكلفة، ويُسعّر بصورة منفصلة عند الحاجة.</p>
+<p class="count">الأسعار والمدد داخل البطاقات استرشادية بالجنيه السوداني وليست عرضاً نهائياً، وقد تتغير حسب سعر الصرف ونطاق العمل وتوفر الخدمات. أي ربط خارجي أو بوابة دفع أو خدمة طرف ثالث يخضع للتوفر والموافقة والتكلفة، ويُسعّر بصورة منفصلة عند الحاجة.</p>
 </section>
 <section class="how">
 <h2>كيف تطلب بوتك؟</h2>
@@ -85,6 +85,26 @@ const featuredTemplates=[
 ['🌐','بوت الترجمة والصوت والنص','يساعد على تحويل النصوص والرسائل الصوتية بين صيغ ولغات مدعومة.',['ترجمة النصوص بين لغات مختارة','تحويل الصوت إلى نص عند توفر خدمة مناسبة','تنسيق النص وتلخيصه اختيارياً','تحديد اللغة وإظهار حدود الخدمة'],'الطلاب وصناع المحتوى والفرق متعددة اللغات.','يرسل المستخدم النص أو الصوت؛ يعالج البوت الطلب ويعيد النتيجة مع توضيح اللغة.'],
 ['🔔','بوت إدارة الاشتراكات والتجديد','يتابع العضويات والخطط ومواعيد التجديد ويرسل التنبيهات اللازمة.',['ملف لكل مشترك وحالة العضوية','تاريخ بداية وانتهاء وخطة الاشتراك','تنبيهات قبل الانتهاء وبعده','قائمة طلبات التجديد وتقارير للمشرف'],'الخدمات الرقمية والقنوات والأندية والمجتمعات ذات العضويات.','يسجل المشترك أو يطلب التجديد؛ تراجع الإدارة الدفع وتحدث حالة العضوية.']
 ];
+const packagePlans=[
+['30,000–50,000 ج.س','3–5 أيام عمل','قائمة أعمال وتصنيفات، نموذج طلب، إشعار إدارة، وتعليمات تشغيل.'],
+['40,000–70,000 ج.س','3–6 أيام عمل','خطط اشتراك، تسجيل أعضاء، تواريخ انتهاء، وتنبيهات تجديد.'],
+['60,000–100,000 ج.س','5–8 أيام عمل','كتالوج منتجات، نموذج طلب، إدارة حالات الطلب، وإشعارات.'],
+['40,000–80,000 ج.س','4–7 أيام عمل','نموذج إثبات دفع، رقم مرجعي، حالات مراجعة، وسجل طلبات؛ لا يشمل ربطاً مصرفياً غير متاح.'],
+['40,000–80,000 ج.س','4–7 أيام عمل','قائمة مساعدة، تذاكر مرقمة، تصنيف شكاوى، وتحويل للإدارة.'],
+['100,000 ج.س فأكثر','7–14 يوم عمل','إعداد تعليمات المساعد، قاعدة معرفة أولية، اختبارات ردود، وتحويل لموظف؛ تكلفة واجهات الذكاء الاصطناعي قد تكون منفصلة.'],
+['50,000–90,000 ج.س','5–8 أيام عمل','استقبال عناصر، سجل تبادل، قواعد مطابقة، ومراجعة إدارية.'],
+['50,000–90,000 ج.س','4–8 أيام عمل','جدولة منشورات، إعداد قنوات، معاينة، وسجل نشر؛ يتطلب صلاحيات الإدارة.'],
+['40,000–80,000 ج.س','4–7 أيام عمل','ترحيب وأوامر إشراف، قواعد، إعدادات حماية، وسجل إجراءات.'],
+['50,000–90,000 ج.س','5–8 أيام عمل','فحص التكرار، قائمة مراجعة، تأكيد قبل الحذف، وسجل عمليات.'],
+['60,000–100,000 ج.س','5–10 أيام عمل','مصادر مدعومة محددة، فحص روابط، إدارة طلبات، وحدود استخدام؛ لا يشمل تجاوز قيود المنصات.'],
+['40,000–70,000 ج.س','3–6 أيام عمل','تسجيل مشاركين، شروط مسابقة، سحب موثق، وإعلان نتائج.'],
+['50,000–90,000 ج.س','5–8 أيام عمل','قائمة خدمات ومواعيد، طلب حجز، تأكيد وتعديل، وتذكيرات.'],
+['60,000–100,000 ج.س','5–10 أيام عمل','إضافة مهام، توزيع مسؤوليات، تحديث حالات، وتنبيهات وتقارير أساسية.'],
+['50,000–90,000 ج.س','5–8 أيام عمل','فلترة وفق قواعد، تحذيرات، قائمة سماح، وسجل للمشرفين.'],
+['60,000–100,000 ج.س','5–10 أيام عمل','إدخال بيانات، ترقيم فواتير، ملخصات، وتصدير بصيغة يتم الاتفاق عليها.'],
+['60,000–120,000 ج.س','5–10 أيام عمل','ترجمة نصية، خيار صوت إلى نص عند توفر الخدمة، إعدادات لغة، وتجربة تشغيل.'],
+['40,000–80,000 ج.س','4–7 أيام عمل','سجل عضويات، تواريخ تجديد، تنبيهات، وتقارير حالة للمشرف.']
+];
 const featuredGrid=document.getElementById('featured-templates');
 featuredTemplates.forEach((item,index)=>{
  const card=document.createElement('article');card.className='card';
@@ -94,6 +114,15 @@ featuredTemplates.forEach((item,index)=>{
  const tag=document.createElement('span');tag.className='tag';tag.textContent='قالب HSM رقم '+(index+1);
  const h=document.createElement('h3');h.textContent=item[0]+' '+item[1];
  const p=document.createElement('p');p.textContent=item[2];
+ const plan=packagePlans[index];
+ const packageBox=document.createElement('div');packageBox.className='package-info';
+ const packageTitle=document.createElement('strong');packageTitle.textContent='السعر والمدة والتسليم';
+ const meta=document.createElement('div');meta.className='package-meta';
+ const price=document.createElement('div');price.innerHTML='<small>السعر الاسترشادي</small><b></b>';price.querySelector('b').textContent=plan[0];
+ const duration=document.createElement('div');duration.innerHTML='<small>مدة التنفيذ</small><b></b>';duration.querySelector('b').textContent=plan[1];
+ meta.append(price,duration);
+ const deliver=document.createElement('p');deliver.textContent='يشمل التسليم المبدئي: '+plan[2];
+ packageBox.append(packageTitle,meta,deliver);
  const d=document.createElement('details');
  const s=document.createElement('summary');s.textContent='الوصف والمميزات وطريقة العمل';
  const body=document.createElement('div');body.style.marginTop='8px';
@@ -105,7 +134,7 @@ featuredTemplates.forEach((item,index)=>{
  const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';
  a.href='https://wa.me/249925738714?text='+encodeURIComponent('السلام عليكم HSM TECHNOLOGY، داير أطلب قالب البوت التالي:\n'+item[1]+'\nالوصف: '+item[2]+'\nالمميزات: '+item[3].join('، ')+'\nمناسب لـ: '+item[4]+'\nالخصائص الإضافية المطلوبة:');
  a.textContent='اطلب القالب';
- card.append(art,tag,h,p,d,a);featuredGrid.appendChild(card);
+ card.append(art,tag,h,p,packageBox,d,a);featuredGrid.appendChild(card);
 });
 
 const platforms=['تيليجرام','واتساب','فيسبوك'];
