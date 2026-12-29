@@ -68,3 +68,13 @@ body>header p{color:#a7b9ae}
 #hsm-progress{background:linear-gradient(90deg,#00ff88,#d71920)!important}
 #hsm-share{color:#00ff88}
 .hsm-tool:hover{border-color:#00ff88!important}
+
+/* Final brand consistency: avoid the old multicolor premium heading override */
+h1,.hero h1,.hsm-title{background:none!important;background-image:none!important;color:#f3fff8!important;-webkit-text-fill-color:#f3fff8!important;animation:none!important}
+.hero h1 span,.heading h2 span,.about h2 span,.contact h2 span{color:#00ff88!important;-webkit-text-fill-color:#00ff88!important}
+#calculator .services article>b{color:#00ff88!important}
+#faq .hsm-faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+#faq .hsm-faq details{padding:0 18px;border:1px solid rgba(0,255,136,.2);border-radius:14px;background:#0b1710}
+#faq .hsm-faq summary{padding:16px 2px;cursor:pointer;font-weight:800;color:#f3fff8}
+#faq .hsm-faq details p{padding:0 2px 16px;color:#a7b9ae;line-height:1.9;margin:0}
+#calculator .actions{margin-top:28px}
