@@ -1,0 +1,42 @@
+/* HSM TECHNOLOGY — unified black / neon green / Sudanese identity */
+:root{--hsm-brand:#00ff88;--hsm-brand-deep:#06120b;--hsm-brand-panel:#0b1710;--hsm-brand-line:#1d5034;--hsm-brand-muted:#a7b9ae}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background-color:#070d09!important;color:#f3fff8}
+::selection{background:#00ff88;color:#041109}
+:focus-visible{outline:2px solid #00ff88!important;outline-offset:3px}
+a{accent-color:#00ff88}
+.site-header,body>header{background:rgba(5,12,8,.94)!important;border-bottom:1px solid rgba(0,255,136,.22)!important;backdrop-filter:blur(18px)}
+.brand b,.brand strong{color:#00ff88!important}
+.brand span{color:#f3fff8}
+.eyebrow,.hsm-kicker{color:#00ff88!important}
+h1 span,h2 span{color:#00ff88!important}
+.btn.primary,.hsm-cta{background:#00ff88!important;border-color:#00ff88!important;color:#041109!important}
+.btn,.hsm-cta,button{border-radius:12px}
+.card,.services article,.projects article,.hsm-panel,.hsm-search-box{background:linear-gradient(145deg,#0e1c13,#08110b)!important;border:1px solid rgba(0,255,136,.2)!important;color:#f3fff8}
+.card:hover,.services article:hover,.projects article:hover,.hsm-panel:hover{border-color:rgba(0,255,136,.55)!important;box-shadow:0 18px 48px rgba(0,255,136,.08)}
+.card p,.services p,.projects p,.note{color:#a7b9ae}
+a:hover{color:#00ff88}
+footer{border-color:rgba(0,255,136,.2)!important}
+#hsm-progress{background:linear-gradient(90deg,#00ff88,#d71920)!important}
+.hsm-tool{border-color:rgba(0,255,136,.28)!important;background:#0b1710!important;color:#00ff88!important}
+.hsm-tool:hover{border-color:#00ff88!important}
+#hsm-search{background:rgba(0,0,0,.78)!important}
+.hsm-result{border-color:rgba(0,255,136,.18)!important}
+.hsm-result:hover{background:rgba(0,255,136,.08)!important}
+#hsm-install{border:1px solid rgba(0,255,136,.3)!important;background:#0b1710!important;color:#f3fff8!important}
+.hsm-faq details{border-color:rgba(0,255,136,.2)!important}
+.hsm-faq summary{color:#f3fff8}
+.hsm-faq summary::marker{color:#00ff88}
+input,select,textarea{accent-color:#00ff88}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Bot catalogue */
+body:has(>header h1) {background:#070d09!important}
+body>header:has(h1){background:linear-gradient(120deg,#07130b,#0d2818)!important;text-align:center}
+body>header h1{color:#f3fff8}
+body>header p{color:#a7b9ae}
+.tools input,.tools select{background:#0b1710!important;color:#f3fff8!important;border:1px solid rgba(0,255,136,.25)!important}
+.tools input::placeholder{color:#8ca194}
+#grid .card{border-radius:16px!important}
+#grid .btn{background:#00ff88!important;color:#041109!important}
+#more{background:#00ff88!important;color:#041109!important;cursor:pointer}
+@media(max-width:640px){.site-header nav{max-width:100%;padding-bottom:3px}.site-header nav a{white-space:nowrap}}
